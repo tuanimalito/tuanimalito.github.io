@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "ultima_actualizacion": "2026-11-29T08:34:53.119075",
+    "ultima_actualizacion": "2026-11-29T17:38:30.650445",
     "total_loterias": 11,
     "fuente": "https://loteria.guru/resultados-loteria-florida"
   },
@@ -47,7 +47,7 @@
         "dia": "Lunes",
         "fecha": "30 nov 2026"
       },
-      "bote": "48.000.000$"
+      "bote": "60.000.000$"
     },
     {
       "id": "lotto-florida",
@@ -122,10 +122,10 @@
       "nombre": "Cash Pop FL",
       "logo": "https://lotteryguru.com/pict/97912/us-fl-cashpop-2x-png",
       "ultimo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "28 nov 2026",
+        "dia": "Domingo",
+        "fecha": "29 nov 2026",
         "numeros": [
-          1
+          8
         ],
         "numero_extra": null
       },
