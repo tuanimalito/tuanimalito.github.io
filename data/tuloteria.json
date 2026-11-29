@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "ultima_actualizacion": "2026-11-29T17:38:30.650445",
+    "ultima_actualizacion": "2026-11-29T23:56:24.648064",
     "total_loterias": 11,
     "fuente": "https://loteria.guru/resultados-loteria-florida"
   },
@@ -96,28 +96,6 @@
       "bote": "500.000$"
     },
     {
-      "id": "fantasy-5",
-      "nombre": "Fantasy 5 FL",
-      "logo": "https://lotteryguru.com/pict/97213/us-fl-fantasy-5-2x-png",
-      "ultimo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "28 nov 2026",
-        "numeros": [
-          3,
-          20,
-          25,
-          33,
-          34
-        ],
-        "numero_extra": null
-      },
-      "proximo_sorteo": {
-        "dia": "Domingo",
-        "fecha": "29 nov 2026"
-      },
-      "bote": "100.000$"
-    },
-    {
       "id": "cash-pop",
       "nombre": "Cash Pop FL",
       "logo": "https://lotteryguru.com/pict/97912/us-fl-cashpop-2x-png",
@@ -125,7 +103,7 @@
         "dia": "Domingo",
         "fecha": "29 nov 2026",
         "numeros": [
-          8
+          6
         ],
         "numero_extra": null
       },
@@ -150,6 +128,28 @@
           55
         ],
         "numero_extra": 4
+      },
+      "proximo_sorteo": {
+        "dia": "",
+        "fecha": ""
+      },
+      "bote": ""
+    },
+    {
+      "id": "fantasy-5",
+      "nombre": "Fantasy 5 FL",
+      "logo": "https://lotteryguru.com/pict/97213/us-fl-fantasy-5-2x-png",
+      "ultimo_sorteo": {
+        "dia": "Domingo",
+        "fecha": "29 nov 2026",
+        "numeros": [
+          2,
+          14,
+          17,
+          20,
+          22
+        ],
+        "numero_extra": null
       },
       "proximo_sorteo": {
         "dia": "",
