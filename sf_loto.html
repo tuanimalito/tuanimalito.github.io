@@ -476,10 +476,20 @@
 
         .numeros-grid,
         .numeros-grid-3,
+        .numeros-grid-4,
         .numeros-grid-5 {
             display: grid;
             gap: 12px;
             transition: all 0.3s ease;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* 🔥 NUEVO: Grid de 4 columnas para Super Fijos */
+        .numeros-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
             justify-content: center;
             align-items: stretch;
         }
@@ -899,6 +909,10 @@
             .whatsapp-float i {
                 font-size: 1.5rem;
             }
+            /* 🔥 Móvil: grid de 4 → 2 columnas (2x2) */
+            .numeros-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 400px) {
@@ -1039,9 +1053,9 @@
                     <div class="gsm-instrucciones">
                         <h4><i class="bi bi-question-circle-fill"></i> ¿Cómo usar esta herramienta?</h4>
                         <p><i class="bi bi-1-circle-fill"></i> Las Secuencias Generadas son dinámicas, cambian según los resultados que genera todos los días la operadora.</p>
-                        <p><i class="bi bi-1-circle-fill"></i> Los pronósticos se hacen en calientes.</p>
-                        <p><i class="bi bi-2-circle-fill"></i> Se debe hacer seguimiento los resultados que va generando la operadora Lotto Activo.</p>
-                        <p><i class="bi bi-3-circle-fill"></i> Al ingresar el número, la herramienta busca en la base de datos los ultimos 3 meses de resultados analisando, patrones, secuencias y comportamientos de sus ciclos.</p>
+                        <p><i class="bi bi-2-circle-fill"></i> Los pronósticos se hacen en calientes.</p>
+                        <p><i class="bi bi-3-circle-fill"></i> Se debe hacer seguimiento los resultados que va generando la operadora Lotto Activo.</p>
+                        <p><i class="bi bi-4-circle-fill"></i> Al ingresar el número, la herramienta busca en la base de datos los ultimos 3 meses de resultados analisando, patrones, secuencias y comportamientos de sus ciclos.</p>
                     </div>
                 </div>
             </div>
@@ -1290,6 +1304,7 @@
 
         // =====================================================
         // 🔑 LLAVES Y CORTESÍA (REPETICIONES + ESPEJOS EXACTOS)
+        // 🔒 BLINDADO CONTRA DUPLICADOS
         // =====================================================
         function buscarRepeticiones(diaA, diaB) {
             const repeticiones = [];
@@ -1319,11 +1334,11 @@
 
             // 1. Buscamos las repeticiones REALES entre N2 y N3
             const repeticiones = buscarRepeticiones(diaIntermedio, diaMasAntiguo);
-            
+
             const resultadoFinal = [];
             const vistos = new Set();
 
-            // Función para agregar un número sin duplicarlo en la lista
+            // 🔒 Función blindada: agrega un número SIN duplicarlo
             const agregarNumero = (num, esCero, casilla) => {
                 const clave = esCero ? '00' : String(num);
                 if (!vistos.has(clave)) {
@@ -1345,17 +1360,13 @@
 
                 // Calculamos y agregamos su espejo
                 if (rep.esDobleCero) {
-                    // Espejo del "00" (ballena) es el 19 (chivo)
-                    agregarNumero(19, false, rep.casilla);
+                    agregarNumero(19, false, rep.casilla);       // espejo de "00" = 19
                 } else if (rep.numero === 0) {
-                    // Espejo del "0" (delfín) es el 1 (carnero)
-                    agregarNumero(1, false, rep.casilla);
+                    agregarNumero(1, false, rep.casilla);        // espejo de 0 = 1
                 } else {
-                    // Fórmula de espejo para números del 1 al 36: 38 - N
                     const espejo = 38 - rep.numero;
-                    // Si el espejo da 37, significa que el espejo es el 00 (ballena)
                     if (espejo === 37) {
-                        agregarNumero(0, true, rep.casilla);
+                        agregarNumero(0, true, rep.casilla);     // espejo = "00"
                     } else {
                         agregarNumero(espejo, false, rep.casilla);
                     }
@@ -1378,7 +1389,16 @@
                 return;
             }
 
-            const shuffled = mezclarArray([...items]);
+            // 🔒 BLINDAJE: deduplicar por clave normalizada ('00' vs '0' vs número)
+            const vistos = new Set();
+            const itemsUnicos = items.filter(item => {
+                const clave = item.esDobleCero ? '00' : String(item.numero);
+                if (vistos.has(clave)) return false;
+                vistos.add(clave);
+                return true;
+            });
+
+            const shuffled = mezclarArray([...itemsUnicos]);
 
             let html = '<div class="numeros-grid-5">';
             shuffled.forEach(r => {
@@ -1399,7 +1419,7 @@
                     nombreAnimal = "ballena"; 
                     rutaImagen = 'animalitos/animalitos_loto/00.png';
                 } else if (esCeroReal) {
-                    numDisplay = "0"; // Lo mostramos como 0 para diferenciarlo visualmente
+                    numDisplay = "0";
                     nombreAnimal = "delfín";
                     rutaImagen = 'animalitos/animalitos_loto/0.png';
                 } else {
@@ -1425,103 +1445,90 @@
         }
 
         // =====================================================
-        // BÚSQUEDA DE REPETICIÓN (SUPER FIJOS)
-        // =====================================================
-        function buscarRepeticion(resultados) {
-            const niveles = {
-                N1: { indices: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], nombre: 'N1' },
-                N2: { indices: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], nombre: 'N2' },
-                N3: { indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], nombre: 'N3' }
-            };
-
-            function buscarEnPares(nivelActual, nivelPasado) {
-                for (let i = 0; i < nivelActual.indices.length; i++) {
-                    const idxActual = nivelActual.indices[i];
-                    const actual = resultados[idxActual];
-                    const claveActual = actual.esDobleCero ? '00' : actual.numero;
-
-                    for (let j = 0; j < nivelPasado.indices.length; j++) {
-                        const idxPasado = nivelPasado.indices[j];
-                        const pasado = resultados[idxPasado];
-                        const clavePasado = pasado.esDobleCero ? '00' : pasado.numero;
-
-                        if (claveActual === clavePasado) {
-                            const siguientes = [pasado];
-                            for (let k = 1; k <= 2; k++) {
-                                const sigIdx = idxPasado + k;
-                                if (sigIdx < resultados.length && sigIdx < 36) {
-                                    siguientes.push(resultados[sigIdx]);
-                                }
-                            }
-                            if (siguientes.length > 0) {
-                                return {
-                                    encontrado: true,
-                                    siguientes: siguientes,
-                                    nivelOrigen: nivelPasado.nombre,
-                                    posicionOrigen: idxPasado,
-                                    secuenciaCompleta: siguientes
-                                };
-                            }
-                        }
-                    }
-                }
-                return { encontrado: false, siguientes: [] };
-            }
-
-            let resultado = buscarEnPares(niveles.N1, niveles.N2);
-            if (resultado.encontrado) return resultado;
-
-            resultado = buscarEnPares(niveles.N1, niveles.N3);
-            if (resultado.encontrado) return resultado;
-
-            resultado = buscarEnPares(niveles.N2, niveles.N3);
-            if (resultado.encontrado) return resultado;
-
-            return { encontrado: false, siguientes: [] };
-        }
-
-        // =====================================================
-        // SUPER FIJOS ÚNICOS (SIN DUPLICADOS)
+        // 🔥 SUPER FIJOS (N2 vs N3 + 2 ABAJO + 2 ARRIBA + SIN DUPLICADOS)
         // =====================================================
         /**
-         * Construye los Super Fijos garantizando que no haya duplicados.
-         * Recorre `todos` desde la posición del número repetido hacia adelante,
-         * saltando los números ya vistos (comparando por clave: '00' vs '0' vs número),
-         * hasta reunir `maximo` números únicos.
-         *
-         * @param {Array}  todos      - Array global de 36 objetos {numero, esDobleCero, casilla}
-         * @param {number} posOrigen  - Índice del número repetido en `todos`
-         * @param {number} maximo     - Cantidad de Super Fijos deseados (por defecto 3)
-         * @returns {Array}           - Array de hasta `maximo` objetos únicos
+         * Busca el primer número que se repite entre N2 y N3.
+         * Devuelve la posición del repetido en el array concatenado `todos`
+         * (que es [...N3, ...N2, ...N1]).
          */
-        function construirSuperFijosUnicos(todos, posOrigen, maximo = 3) {
+        function buscarRepeticion(resultados) {
+            const N2 = { indices: [12,13,14,15,16,17,18,19,20,21,22,23], nombre: 'N2' };
+            const N3 = { indices: [0,1,2,3,4,5,6,7,8,9,10,11], nombre: 'N3' };
+
+            for (let i = 0; i < N2.indices.length; i++) {
+                const idxActual = N2.indices[i];
+                const actual = resultados[idxActual];
+                const claveActual = actual.esDobleCero ? '00' : actual.numero;
+
+                for (let j = 0; j < N3.indices.length; j++) {
+                    const idxPasado = N3.indices[j];
+                    const pasado = resultados[idxPasado];
+                    const clavePasado = pasado.esDobleCero ? '00' : pasado.numero;
+
+                    if (claveActual === clavePasado) {
+                        return {
+                            encontrado: true,
+                            siguientes: [],
+                            nivelOrigen: 'N3',
+                            posicionOrigen: idxPasado,
+                            secuenciaCompleta: []
+                        };
+                    }
+                }
+            }
+            return { encontrado: false, siguientes: [], posicionOrigen: -1 };
+        }
+
+        /**
+         * Construye los 4 Super Fijos tomando 2 números "de abajo" (antes) y
+         * 2 números "de arriba" (después) del número repetido (ancla),
+         * descartando duplicados y saltando el ancla.
+         *
+         * Ejemplo:
+         *   todos  = [31,0,25,7,33,22,30,4,34,9,6,13, 6,29,26,20,33,10,21,14,22,9,6,19, 0,25,3,28,29,23,14,31,0,32,9,30]
+         *   ancla  = posición 10 (valor 6 en N3)
+         *   abajo  = pos 9 (9), pos 8 (34)          → [9, 34]
+         *   arriba = pos 11 (13), pos 12 (6 → dup, salta), pos 13 (29) → [13, 29]
+         *   resultado = [9, 34, 13, 29] ✅
+         */
+        function construirSuperFijosAlrededor(todos, posOrigen, maximo = 4) {
             const resultado = [];
             const vistos = new Set();
+
+            const agregar = (item) => {
+                if (!item) return false;
+                const clave = item.esDobleCero ? '00' : String(item.numero);
+                if (vistos.has(clave)) return false;
+                vistos.add(clave);
+                resultado.push(item);
+                return true;
+            };
 
             if (!Array.isArray(todos) || todos.length === 0) return resultado;
             if (typeof posOrigen !== 'number' || posOrigen < 0 || posOrigen >= todos.length) return resultado;
 
-            // Recorremos desde la posición del repetido (incluido) hacia adelante
-            for (let idx = posOrigen; idx < todos.length; idx++) {
-                const item = todos[idx];
-                if (!item) continue;
+            // El ancla NO se incluye en el resultado, pero se marca como vista
+            const ancla = todos[posOrigen];
+            vistos.add(ancla.esDobleCero ? '00' : String(ancla.numero));
 
-                // Clave estricta: '00' para ballena, '0' para delfín, '7' para perico, etc.
-                const clave = item.esDobleCero ? '00' : String(item.numero);
-
-                if (!vistos.has(clave)) {
-                    vistos.add(clave);
-                    resultado.push(item);
-
-                    if (resultado.length === maximo) {
-                        return resultado;
-                    }
-                }
-                // Si ya está visto (duplicado), se salta automáticamente al siguiente idx
+            // 2 números "de abajo" (antes del ancla, yendo hacia atrás)
+            let idxAbajo = posOrigen - 1;
+            let abajo = 0;
+            while (idxAbajo >= 0 && abajo < 2) {
+                if (agregar(todos[idxAbajo])) abajo++;
+                idxAbajo--;
             }
 
-            // Si se agotó `todos` antes de completar, devolvemos lo que se haya reunido
-            return resultado;
+            // 2 números "de arriba" (después del ancla, yendo hacia adelante)
+            let idxArriba = posOrigen + 1;
+            let arriba = 0;
+            while (idxArriba < todos.length && arriba < 2) {
+                if (agregar(todos[idxArriba])) arriba++;
+                idxArriba++;
+            }
+
+            return resultado.slice(0, maximo);
         }
 
         // =====================================================
@@ -1994,7 +2001,7 @@
         }
 
         // =====================================================
-        // VISUALIZACIÓN DE SUPER FIJOS
+        // VISUALIZACIÓN DE SUPER FIJOS (4 elementos)
         // =====================================================
         function mostrarSuperFijosConLog(items, infoAdicional = null) {
             const contenedor = document.getElementById('resultado-contenido');
@@ -2010,13 +2017,13 @@
                     <div style="text-align: center; color: #ffd700; font-size: 0.75rem; margin-bottom: 12px; background: rgba(255,215,0,0.08); padding: 6px 16px; border-radius: 20px; display: inline-block; width: 100%; border: 1px solid rgba(255,215,0,0.1);">
                         <i class="bi bi-search"></i>
                         GSM Profesional V.9 ${infoAdicional.nivelOrigen} ( ${posicionMostrar})
-                        ${infoAdicional.esAleatorio ? '• Generación aleatoria' : ''}
                     </div>
                 `;
             }
 
             let html = infoHTML;
-            html += `<div class="numeros-grid-3">`;
+            // 🔥 Grid de 4 columnas para los 4 Super Fijos
+            html += `<div class="numeros-grid-4">`;
 
             items.forEach((r, index) => {
                 let numDisplay, nombreAnimal, rutaImagen;
@@ -2036,7 +2043,8 @@
                     rutaImagen = `animalitos/animalitos_loto/${r.numero}.png`;
                 }
 
-                const badges = ['🔥', '⭐', '🎁'];
+                // 🔥 4 badges para los 4 Super Fijos
+                const badges = ['🔥', '⭐', '🎁', '🍀'];
 
                 html += `
                     <div class="numero-card" style="position: relative;">
@@ -2101,16 +2109,16 @@
 
                 const resultado = buscarRepeticion(todos);
 
-                // ⬇️ NUEVA LÓGICA: Super Fijos únicos, sin duplicados
+                // 🔥 NUEVA LÓGICA: 2 abajo + 2 arriba del número repetido = 4 Super Fijos
                 const superFijos = resultado.encontrado
-                    ? construirSuperFijosUnicos(todos, resultado.posicionOrigen, 3)
+                    ? construirSuperFijosAlrededor(todos, resultado.posicionOrigen, 4)
                     : [];
 
                 const infoSuperFijos = {
                     encontrado: resultado.encontrado,
                     nivelOrigen: resultado.nivelOrigen || 'N/A',
-                    posicionOrigen: resultado.posicionOrigen || -1,
-                    secuenciaCompleta: resultado.secuenciaCompleta || [],
+                    posicionOrigen: resultado.posicionOrigen !== undefined ? resultado.posicionOrigen : -1,
+                    secuenciaCompleta: superFijos,
                     esAleatorio: false
                 };
 
