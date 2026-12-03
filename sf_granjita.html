@@ -1168,7 +1168,7 @@
             36: 'culebra'
         };
 
-        // 🔥 NUEVA FUNCIÓN MAESTRA: Evita que el 00 se convierta en 0
+        // 🔥 FUNCIÓN MAESTRA: Evita que el 00 se convierta en 0 en Super Fijos/GSM
         function obtenerClaveSegura(item) {
             if (!item) return '';
             if (item.esDobleCero === true) return '00';
@@ -1323,12 +1323,12 @@
 
             for (let i = 0; i < diaA.length; i++) {
                 const itemA = diaA[i];
-                const claveA = obtenerClaveSegura(itemA);
+                const claveA = itemA.esDobleCero ? '00' : String(itemA.numero);
                 if (clavesVistas.has(claveA)) continue;
 
                 for (let j = 0; j < diaB.length; j++) {
                     const itemB = diaB[j];
-                    const claveB = obtenerClaveSegura(itemB);
+                    const claveB = itemB.esDobleCero ? '00' : String(itemB.numero);
                     if (claveA === claveB) {
                         repeticiones.push(itemA);
                         clavesVistas.add(claveA);
@@ -1343,11 +1343,13 @@
             const diaMasAntiguo = todos.slice(0, 12);   // N3
             const diaIntermedio = todos.slice(12, 24);  // N2
 
+            // 1. Buscamos las repeticiones REALES entre N2 y N3
             const repeticiones = buscarRepeticiones(diaIntermedio, diaMasAntiguo);
 
             const resultadoFinal = [];
             const vistos = new Set();
 
+            // 🔒 Función blindada: agrega un número SIN duplicarlo
             const agregarNumero = (num, esCero, casilla) => {
                 const clave = esCero ? '00' : String(num);
                 if (!vistos.has(clave)) {
@@ -1362,15 +1364,18 @@
                 }
             };
 
+            // 2. Aplicamos la regla de espejos SOLO a los números que se repitieron
             repeticiones.forEach(rep => {
+                // Agregamos el número original que se repite
                 agregarNumero(rep.numero, rep.esDobleCero, rep.casilla);
 
+                // Calculamos y agregamos su espejo
                 if (rep.esDobleCero) {
                     agregarNumero(19, false, rep.casilla);       // espejo de "00" = 19
                 } else if (rep.numero === 0) {
                     agregarNumero(1, false, rep.casilla);        // espejo de 0 = 1
                 } else {
-                    const espejo = 38 - rep.numero;
+                    const espejo = 38 - rep.numero;              // 🔥 FÓRMULA ORIGINAL 38-n
                     if (espejo === 37) {
                         agregarNumero(0, true, rep.casilla);     // espejo = "00"
                     } else {
@@ -1395,9 +1400,10 @@
                 return;
             }
 
+            // 🔒 BLINDAJE: deduplicar por clave normalizada ('00' vs '0' vs número)
             const vistos = new Set();
             const itemsUnicos = items.filter(item => {
-                const clave = obtenerClaveSegura(item);
+                const clave = item.esDobleCero ? '00' : String(item.numero);
                 if (vistos.has(clave)) return false;
                 vistos.add(clave);
                 return true;
@@ -1411,12 +1417,14 @@
                 let esCeroReal = false;
                 let esDobleCeroReal = false;
 
+                // 1. Identificar exactamente qué tipo de cero es
                 if (r.esDobleCero === true) {
                     esDobleCeroReal = true;
                 } else if (r.numero === 0) {
                     esCeroReal = true;
                 }
 
+                // 2. Asignar nombres e imágenes según la validación estricta
                 if (esDobleCeroReal) {
                     numDisplay = "00";
                     nombreAnimal = "ballena";
@@ -1426,6 +1434,7 @@
                     nombreAnimal = "delfín";
                     rutaImagen = obtenerRutaImagen(0, false);
                 } else {
+                    // Números normales del 1 al 36
                     numDisplay = String(r.numero).padStart(2, '0');
                     nombreAnimal = animales[r.numero] || 'desconocido';
                     rutaImagen = obtenerRutaImagen(r.numero, false);
@@ -1434,7 +1443,8 @@
                 html += `
                     <div class="numero-card">
                         <div class="numero">${numDisplay}</div>
-                        <img src="${rutaImagen}" alt="${nombreAnimal}">
+                        <img src="${rutaImagen}" alt="${nombreAnimal}"
+                             onerror="this.src='animalitos/animalitos_granjita/00.png'">
                         <div class="animal">${nombreAnimal}</div>
                     </div>
                 `;
