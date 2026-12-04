@@ -450,18 +450,25 @@
             margin-top: 4px;
         }
 
-        .numeros-grid-3 {
+        .numeros-grid,
+        .numeros-grid-3,
+        .numeros-grid-4,
+        .numeros-grid-5 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            justify-content: center;
+            align-items: stretch;
         }
 
         .numeros-grid-5 {
-            display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            transition: all 0.3s;
+        }
+        .numeros-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .numeros-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
         }
 
         .numero-card {
@@ -471,6 +478,10 @@
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .numero-card:active {
@@ -482,6 +493,7 @@
             font-weight: 900;
             margin-bottom: 2px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            transition: font-size 0.3s ease;
         }
 
         .numero-card img {
@@ -490,6 +502,7 @@
             object-fit: contain;
             margin: 4px auto;
             filter: drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.3));
+            transition: width 0.3s ease, height 0.3s ease;
         }
 
         .numero-card .animal {
@@ -497,6 +510,7 @@
             margin-top: 4px;
             text-transform: capitalize;
             font-weight: 700;
+            transition: font-size 0.3s ease;
         }
 
         /* GSM */
@@ -642,6 +656,8 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 12px;
+            transition: all 0.3s ease;
+            justify-content: center;
         }
 
         .gsm-tarjeta-secuencia {
@@ -672,6 +688,7 @@
             padding: 4px;
             border: 1px solid rgba(255, 215, 0, 0.1);
             margin-bottom: 4px;
+            transition: width 0.3s ease, height 0.3s ease;
         }
         .gsm-tarjeta-secuencia .gsm-info-sec {
             display: flex;
@@ -682,6 +699,7 @@
             font-weight: 700;
             font-size: 1.1rem;
             color: #ffd700;
+            transition: font-size 0.3s ease;
         }
         .gsm-tarjeta-secuencia .gsm-info-sec .gsm-nom {
             font-size: 0.75rem;
@@ -692,6 +710,7 @@
             display: inline-block;
             width: fit-content;
             margin-top: 2px;
+            transition: font-size 0.3s ease;
         }
 
         .gsm-instrucciones {
@@ -819,6 +838,7 @@
         @media (min-width: 700px) {
             .numeros-grid-5 { grid-template-columns: repeat(5, 1fr); }
             .numeros-grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .numeros-grid-4 { grid-template-columns: repeat(4, 1fr); }
             .cabecera h1 { font-size: 3rem; }
             .prediccion-grid { grid-template-columns: repeat(3, 1fr); }
             .gsm-grid-tarjetas { grid-template-columns: repeat(4, 1fr); }
@@ -827,6 +847,7 @@
         @media (max-width: 600px) {
             .numeros-grid-5 { grid-template-columns: repeat(3, 1fr); }
             .numeros-grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .numeros-grid-4 { grid-template-columns: repeat(2, 1fr); }
             .prediccion-grid { grid-template-columns: repeat(3, 1fr); }
             .prediccion-item .numero { font-size: 1.5rem; }
             .tabla-forense { font-size: 0.7rem; }
@@ -851,7 +872,7 @@
 </head>
 
 <body>
-    <div class="tarjeta">
+        <div class="tarjeta">
         <div class="cabecera">
             <div class="menu-container">
                 <button class="menu-button" id="menuButton">
@@ -1042,8 +1063,7 @@
             <a href="https://www.google.com/intl/es-419/gmail/about/" target="_blank" rel="noopener noreferrer">alexandermata834@gmail.com</a>
         </div>
     </footer>
-
-    <script type="module">
+            <script type="module">
         // ============================================================
         // SIN FIREBASE - SIN BLOQUEO PREMIUM
         // ============================================================
@@ -1079,6 +1099,87 @@
             }
             return shuffled;
         }
+
+        // ✅ Ajuste dinámico de grid (igual que sf_loto)
+        function ajustarGridDinamico(contenedor, totalItems, tipo = 'default') {
+            if (!contenedor || totalItems === 0) return;
+
+            const grid = contenedor.querySelector('[class*="numeros-grid"]') ||
+                         contenedor.querySelector('.gsm-grid-tarjetas') ||
+                         contenedor;
+
+            if (!grid) return;
+
+            const esMovil = window.innerWidth < 700;
+            let columnas;
+
+            if (esMovil) {
+                if (totalItems === 1) columnas = 1;
+                else if (totalItems === 2) columnas = 2;
+                else if (totalItems === 3) columnas = 3;
+                else if (totalItems === 4) columnas = 2;
+                else if (totalItems === 5) columnas = 3;
+                else if (totalItems === 6) columnas = 3;
+                else columnas = 3;
+            } else {
+                if (totalItems === 1) columnas = 1;
+                else if (totalItems === 2) columnas = 2;
+                else if (totalItems === 3) columnas = 3;
+                else if (totalItems === 4) columnas = 4;
+                else if (totalItems === 5) columnas = 5;
+                else if (totalItems === 6) columnas = 3;
+                else columnas = 4;
+            }
+
+            grid.style.gridTemplateColumns = `repeat(${columnas}, 1fr)`;
+
+            let tamañoImagen, tamañoNumero, tamañoAnimal;
+
+            if (esMovil) {
+                if (columnas === 1) {
+                    tamañoImagen = '120px'; tamañoNumero = '2.8rem'; tamañoAnimal = '1.2rem';
+                } else if (columnas === 2) {
+                    tamañoImagen = '95px'; tamañoNumero = '2.2rem'; tamañoAnimal = '1.05rem';
+                } else {
+                    tamañoImagen = '75px'; tamañoNumero = '1.8rem'; tamañoAnimal = '0.95rem';
+                }
+            } else {
+                if (columnas === 5) {
+                    tamañoImagen = '75px'; tamañoNumero = '1.9rem'; tamañoAnimal = '0.95rem';
+                } else if (columnas === 4) {
+                    tamañoImagen = '85px'; tamañoNumero = '2.1rem'; tamañoAnimal = '1rem';
+                } else if (columnas === 3) {
+                    tamañoImagen = '100px'; tamañoNumero = '2.3rem'; tamañoAnimal = '1.05rem';
+                } else {
+                    tamañoImagen = '120px'; tamañoNumero = '2.5rem'; tamañoAnimal = '1.1rem';
+                }
+            }
+
+            const tarjetas = grid.querySelectorAll('.numero-card, .gsm-tarjeta-secuencia');
+            tarjetas.forEach(tarjeta => {
+                const img = tarjeta.querySelector('img');
+                const numero = tarjeta.querySelector('.numero, .gsm-num');
+                const animal = tarjeta.querySelector('.animal, .gsm-nom');
+                if (img) { img.style.width = tamañoImagen; img.style.height = tamañoImagen; }
+                if (numero) { numero.style.fontSize = tamañoNumero; }
+                if (animal) { animal.style.fontSize = tamañoAnimal; }
+            });
+
+            grid.style.gap = columnas >= 4 ? '10px' : '12px';
+        }
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                ['cortesia-contenido', 'resultado-contenido', 'gsmGridSecuencias'].forEach(id => {
+                    const contenedor = document.getElementById(id);
+                    if (!contenedor) return;
+                    const tarjetas = contenedor.querySelectorAll('.numero-card, .gsm-tarjeta-secuencia');
+                    if (tarjetas.length > 0) ajustarGridDinamico(contenedor, tarjetas.length);
+                });
+            }, 200);
+        });
 
         function garantizarUnicos(lista, maxNum) {
             const claveDe = (item) => String(item.numero);
@@ -1393,7 +1494,7 @@
         };
 
         // ============================================================
-        // 🎁 CORTESÍA
+        // 🎁 CORTESÍA (repeticiones + incrementos, rango 1-38)
         // ============================================================
         let cortesiaEstatica = null;
 
@@ -1402,54 +1503,53 @@
                 return mezclarArray([...cortesiaEstatica]);
             }
 
-            const diaMasReciente = todos.slice(20, 30);
-            const primerNumero = diaMasReciente[0];
-            
-            let numBase = primerNumero.numero;
-            let val1 = numBase + 1;
-            let val2 = numBase + 2;
-            if (val1 > 38) val1 = val1 - 38;
-            if (val2 > 38) val2 = val2 - 38;
-            const incremento1 = { numero: val1, esGratis: true };
-            const incremento2 = { numero: val2, esGratis: true };
+            const seleccionados = [];
+            const clavesUsadas = new Set();
 
-            let superFijosParaCortesia = [];
-            if (superFijos && superFijos.length >= 3) {
-                superFijosParaCortesia = superFijos.slice(0, 3).map(item => ({
-                    ...item,
-                    esPremium: true,
-                    esGratis: false
-                }));
-            } else {
-                const aleatorios = obtener4Aleatorios(todos).slice(0, 3);
-                superFijosParaCortesia = aleatorios.map(item => ({
-                    ...item,
-                    esPremium: true,
-                    esGratis: false
-                }));
+            // 1) Tomar 2 números de Super Fijos como "calientes"
+            if (superFijos && superFijos.length >= 2) {
+                superFijos.slice(0, 2).forEach(item => {
+                    const clave = String(item.numero);
+                    if (!clavesUsadas.has(clave)) {
+                        clavesUsadas.add(clave);
+                        seleccionados.push({ numero: item.numero, esPremium: true, esGratis: false });
+                    }
+                });
             }
 
-            const todosLosNumeros = garantizarUnicos(
-                [...superFijosParaCortesia, incremento1, incremento2],
-                38
-            );
+            // 2) Incrementos sobre el día más reciente (últimos 10)
+            const diaMasReciente = todos.slice(20, 30);
+            if (diaMasReciente.length > 0) {
+                const base = diaMasReciente[0].numero;
+                [base + 1, base + 2, base + 3].forEach(n => {
+                    let val = n > 38 ? n - 38 : n;
+                    if (val < 1) val = 1;
+                    const clave = String(val);
+                    if (!clavesUsadas.has(clave)) {
+                        clavesUsadas.add(clave);
+                        seleccionados.push({ numero: val, esPremium: false, esGratis: true });
+                    }
+                });
+            }
 
-            cortesiaEstatica = todosLosNumeros;
-            return mezclarArray([...todosLosNumeros]);
+            // 3) Rellenar con aleatorios únicos hasta 5
+            const copia = [...todos];
+            while (seleccionados.length < 5 && copia.length > 0) {
+                const idx = Math.floor(Math.random() * copia.length);
+                const item = copia.splice(idx, 1)[0];
+                const clave = String(item.numero);
+                if (!clavesUsadas.has(clave)) {
+                    clavesUsadas.add(clave);
+                    seleccionados.push({ numero: item.numero, esPremium: false, esGratis: true });
+                }
+            }
+
+            cortesiaEstatica = seleccionados;
+            return mezclarArray([...seleccionados]);
         }
 
         function reiniciarCortesia() {
             cortesiaEstatica = null;
-        }
-
-        function obtener4Aleatorios(todos) {
-            const copia = [...todos];
-            const seleccionados = [];
-            while (seleccionados.length < 4 && copia.length > 0) {
-                const indexRandom = Math.floor(Math.random() * copia.length);
-                seleccionados.push(copia.splice(indexRandom, 1)[0]);
-            }
-            return seleccionados;
         }
 
         function mostrarCortesia(items) {
@@ -1479,6 +1579,9 @@
             });
             html += '</div>';
             contenedor.innerHTML = html;
+
+            // ✅ Ajuste dinámico
+            ajustarGridDinamico(contenedor, shuffled.length);
         }
 
         // ============================================================
@@ -1606,14 +1709,13 @@
             }
 
             let html = infoHTML;
-            html += `<div class="numeros-grid-3">`;
+            html += `<div class="numeros-grid-4">`;
 
             itemsMezclados.forEach((r, index) => {
                 const numDisplay = String(r.numero).padStart(2, '0');
                 const nombreAnimal = animales[r.numero] || 'desconocido';
                 const rutaImagen = obtenerRutaImagen(r.numero);
-
-                const badges = ['🔥', '⭐', '🎁'];
+                const badges = ['🔥', '⭐', '🎁', '💎'];
 
                 html += `
                     <div class="numero-card" style="position: relative;">
@@ -1629,12 +1731,14 @@
             });
 
             html += '</div>';
-
             contenedor.innerHTML = html;
+
+            // ✅ Ajuste dinámico
+            ajustarGridDinamico(contenedor, itemsMezclados.length);
         }
 
         // ============================================================
-        // 🤖 GSM - GENERADOR DE SECUENCIAS (consulta granja.json)
+        // 🤖 GSM - GENERADOR DE SECUENCIAS
         // ============================================================
         let gsmDatosGranja = null;
 
@@ -1742,6 +1846,10 @@
                 `;
             });
             grid.innerHTML = html;
+
+            // ✅ Ajuste dinámico
+            const tarjetas = grid.querySelectorAll('.gsm-tarjeta-secuencia');
+            if (tarjetas.length > 0) ajustarGridDinamico(grid.closest('.gsm-secuencias') || grid, tarjetas.length);
         }
 
         function gsmConsultarNumero() {
