@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "ultima_actualizacion": "2026-12-04T23:45:42.006823",
+    "ultima_actualizacion": "2026-12-05T07:23:40.924771",
     "total_loterias": 11,
     "fuente": "https://loteria.guru/resultados-loteria-florida"
   },
@@ -10,22 +10,22 @@
       "nombre": "Mega Millions",
       "logo": "https://lotteryguru.com/pict/97461/us-mega-millions-2x-png",
       "ultimo_sorteo": {
-        "dia": "Martes",
-        "fecha": "01 dic 2026",
+        "dia": "Viernes",
+        "fecha": "04 dic 2026",
         "numeros": [
-          11,
-          26,
-          29,
-          31,
-          52
+          10,
+          17,
+          23,
+          33,
+          49
         ],
-        "numero_extra": 10
+        "numero_extra": 13
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
-      "bote": "734.000.000$"
+      "bote": "781.000.000$"
     },
     {
       "id": "powerball",
@@ -77,23 +77,23 @@
       "nombre": "Jackpot Triple Play",
       "logo": "https://lotteryguru.com/pict/96699/us-fl-jackpot-triple-play-2x-png",
       "ultimo_sorteo": {
-        "dia": "Martes",
-        "fecha": "01 dic 2026",
+        "dia": "Viernes",
+        "fecha": "04 dic 2026",
         "numeros": [
-          8,
-          12,
-          19,
-          22,
-          31,
-          32
+          2,
+          14,
+          20,
+          24,
+          37,
+          40
         ],
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
-      "bote": "675.000$"
+      "bote": "850.000$"
     },
     {
       "id": "fantasy-5",
@@ -103,17 +103,17 @@
         "dia": "Viernes",
         "fecha": "04 dic 2026",
         "numeros": [
-          13,
-          22,
-          24,
-          25,
-          28
+          1,
+          4,
+          15,
+          20,
+          26
         ],
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "100.000$"
     },
@@ -125,17 +125,17 @@
         "dia": "Viernes",
         "fecha": "04 dic 2026",
         "numeros": [
-          3,
-          8,
-          3,
-          4,
-          8
+          0,
+          6,
+          7,
+          9,
+          5
         ],
-        "numero_extra": 2
+        "numero_extra": 5
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "50.000$"
     },
@@ -147,16 +147,16 @@
         "dia": "Viernes",
         "fecha": "04 dic 2026",
         "numeros": [
+          4,
+          1,
           5,
-          9,
-          3,
-          1
+          2
         ],
-        "numero_extra": 2
+        "numero_extra": 5
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "5.000$"
     },
@@ -168,15 +168,15 @@
         "dia": "Viernes",
         "fecha": "04 dic 2026",
         "numeros": [
-          7,
+          3,
           9,
-          6
+          2
         ],
-        "numero_extra": 2
+        "numero_extra": 5
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "500$"
     },
@@ -193,8 +193,8 @@
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "250$"
     },
@@ -206,14 +206,14 @@
         "dia": "Viernes",
         "fecha": "04 dic 2026",
         "numeros": [
-          6,
-          7
+          9,
+          9
         ],
-        "numero_extra": 2
+        "numero_extra": 5
       },
       "proximo_sorteo": {
-        "dia": "Viernes",
-        "fecha": "04 dic 2026"
+        "dia": "Sábado",
+        "fecha": "05 dic 2026"
       },
       "bote": "50$"
     },
