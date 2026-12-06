@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "ultima_actualizacion": "2026-12-05T23:57:35.317540",
+    "ultima_actualizacion": "2026-12-06T07:14:35.764583",
     "total_loterias": 11,
     "fuente": "https://loteria.guru/resultados-loteria-florida"
   },
@@ -32,20 +32,20 @@
       "nombre": "Powerball",
       "logo": "https://lotteryguru.com/pict/97460/us-powerball-2x-png",
       "ultimo_sorteo": {
-        "dia": "Miércoles",
-        "fecha": "02 dic 2026",
+        "dia": "Sábado",
+        "fecha": "05 dic 2026",
         "numeros": [
-          1,
-          28,
-          34,
-          39,
+          3,
+          8,
+          36,
+          38,
           44
         ],
-        "numero_extra": 16
+        "numero_extra": 7
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Lunes",
+        "fecha": "07 dic 2026"
       },
       "bote": "95.000.000$"
     },
@@ -54,23 +54,23 @@
       "nombre": "Lotto Florida",
       "logo": "https://lotteryguru.com/pict/96700/us-fl-lotto-2x-png",
       "ultimo_sorteo": {
-        "dia": "Miércoles",
-        "fecha": "02 dic 2026",
+        "dia": "Sábado",
+        "fecha": "05 dic 2026",
         "numeros": [
-          19,
-          22,
-          29,
-          37,
-          38,
-          42
+          5,
+          17,
+          18,
+          24,
+          30,
+          35
         ],
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Miércoles",
+        "fecha": "09 dic 2026"
       },
-      "bote": "3.250.000$"
+      "bote": "4.000.000$"
     },
     {
       "id": "jackpot-triple-play",
@@ -103,17 +103,17 @@
         "dia": "Sábado",
         "fecha": "05 dic 2026",
         "numeros": [
-          5,
-          14,
-          16,
-          23,
-          30
+          10,
+          12,
+          17,
+          35,
+          36
         ],
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "100.000$"
     },
@@ -125,17 +125,17 @@
         "dia": "Sábado",
         "fecha": "05 dic 2026",
         "numeros": [
+          7,
+          8,
           3,
-          1,
-          4,
-          5,
-          8
+          9,
+          7
         ],
-        "numero_extra": 0
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "50.000$"
     },
@@ -148,15 +148,15 @@
         "fecha": "05 dic 2026",
         "numeros": [
           2,
-          2,
-          2,
-          5
+          8,
+          1,
+          6
         ],
-        "numero_extra": 0
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "5.000$"
     },
@@ -168,15 +168,15 @@
         "dia": "Sábado",
         "fecha": "05 dic 2026",
         "numeros": [
-          3,
-          4,
+          7,
+          2,
           5
         ],
-        "numero_extra": 0
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "500$"
     },
@@ -193,8 +193,8 @@
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "250$"
     },
@@ -206,14 +206,14 @@
         "dia": "Sábado",
         "fecha": "05 dic 2026",
         "numeros": [
-          2,
-          4
+          1,
+          2
         ],
-        "numero_extra": 0
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026"
+        "dia": "Domingo",
+        "fecha": "06 dic 2026"
       },
       "bote": "50$"
     },
