@@ -2,8 +2,8 @@ name: 🤖 Generador Nocturno de Pronósticos
 
 on:
   schedule:
-    # 03:00 UTC equivale a las 11:00 PM Hora Venezuela (UTC-4)
-    - cron: '0 3 * * *'
+    # 02:00 UTC equivale a las 10:00 PM Hora Venezuela (UTC-4)
+    - cron: '0 2 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente desde GitHub si hace falta
 
 permissions:
@@ -28,17 +28,10 @@ jobs:
           echo '{"dependencies":{"node-fetch":"^3.3.2"}}' > package.json
           npm install
 
-      - name: 🔍 1. Obtener resultados del día y rotar historial
+      - name: 🔍 Obtener resultados del día y rotar historial
         run: node scripts/obtener_de_api.js
 
-      - name: 🔄 2. Generar secuencias y Super Fijos para mañana
-        run: |
-          node scripts/actualizar_secuencia.js
-          node scripts/actualizar_secuencia_granja.js
-          node scripts/actualizar_secuencia_granjita.js
-          node scripts/actualizar_secuencia_selva.js
-
-      - name: 📤 3. Publicar actualización en GitHub Pages
+      - name: 📤 Publicar actualización en GitHub Pages
         run: |
           git config --global user.name "Dr. Animalitos Bot"
           git config --global user.email "bot@tuanimalito.github.io"
