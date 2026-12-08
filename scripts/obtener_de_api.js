@@ -1,10 +1,12 @@
 /**
  * SCRIPT DEFINITIVO - Dr. Animalitos
  * CONFIGURACIÓN PARA LAS 7 LOTERÍAS - SIN PUPPETEER
- * ACTUALIZADO: 
+ * ACTUALIZADO:
  *   - guacharito → archivo correcto (guacharito.json)
  *   - granjita → scraping de Lotoven con lógica correcta (hoy → ayer → anteayer)
  *   - selva → 13 sorteos
+ *   - lotto → fecha local (UTC-4) sin pasar por toISOString + orden am/pm robusto
+ *   - mensaje final actualizado a las 10:00 PM (hora Venezuela)
  */
 
 const fs = require('fs');
@@ -22,6 +24,13 @@ function formatearFechaAPI(fecha) {
 }
 
 function formatearFechaGranjita(fecha) {
+  const año = fecha.getFullYear();
+  const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+  const dia = String(fecha.getDate()).padStart(2, '0');
+  return `${año}-${mes}-${dia}`;
+}
+
+function formatearFechaLocal(fecha) {
   const año = fecha.getFullYear();
   const mes = String(fecha.getMonth() + 1).padStart(2, '0');
   const dia = String(fecha.getDate()).padStart(2, '0');
@@ -50,16 +59,27 @@ const CONFIG = {
       const fechaStr = formatearFechaAPI(fecha);
       const url = `${CONFIG.guacharo.apiUrl}?exact_date=${fechaStr}&extended=true&_t=${Date.now()}`;
       console.log(`   📡 URL: ${url}`);
-      const response = await fetch(url, { headers: HEADERS });
-      if (!response.ok) return null;
-      const data = await response.json();
-      if (Array.isArray(data) && data.length === 12) {
-        return data.map(sorteo => {
-          const resultado = sorteo.results?.[0]?.result;
-          return resultado === "00" ? "00" : parseInt(resultado);
-        });
+      try {
+        const response = await fetch(url, { headers: HEADERS });
+        if (!response.ok) {
+          console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
+          return null;
+        }
+        const data = await response.json();
+        if (Array.isArray(data) && data.length === 12) {
+          const numeros = data.map(sorteo => {
+            const resultado = sorteo.results?.[0]?.result;
+            return resultado === "00" ? "00" : parseInt(resultado);
+          });
+          console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
+          return numeros;
+        }
+        console.log(`   ⚠️ Se obtuvieron ${data?.length || 0} sorteos de 12 requeridos`);
+        return null;
+      } catch (error) {
+        console.log(`   ❌ Error: ${error.message}`);
+        return null;
       }
-      return null;
     }
   },
 
@@ -74,15 +94,28 @@ const CONFIG = {
       const año = fecha.getFullYear();
       const fechaStr = `${dia}/${mes}/${año}`;
       console.log(`   📡 Buscando fecha: ${fechaStr}`);
-      const response = await fetch(CONFIG.granja.apiUrl, {
-        headers: { 'User-Agent': 'DrAnimalitosBot/1.0', 'Accept': 'application/json' }
-      });
-      if (!response.ok) return null;
-      const data = await response.json();
-      const diaData = data.find(d => d.fecha === fechaStr);
-      if (!diaData || !diaData.rss) return null;
-      const numeros = diaData.rss.filter(item => item.nu).map(item => parseInt(item.nu)).slice(0, 10);
-      return numeros.length === 10 ? numeros : null;
+      try {
+        const response = await fetch(CONFIG.granja.apiUrl, {
+          headers: { 'User-Agent': 'DrAnimalitosBot/1.0', 'Accept': 'application/json' }
+        });
+        if (!response.ok) {
+          console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
+          return null;
+        }
+        const data = await response.json();
+        const diaData = data.find(d => d.fecha === fechaStr);
+        if (!diaData || !diaData.rss) return null;
+        const numeros = diaData.rss.filter(item => item.nu).map(item => parseInt(item.nu)).slice(0, 10);
+        if (numeros.length === 10) {
+          console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
+          return numeros;
+        }
+        console.log(`   ⚠️ Se obtuvieron ${numeros.length} números de 10 requeridos`);
+        return null;
+      } catch (error) {
+        console.log(`   ❌ Error: ${error.message}`);
+        return null;
+      }
     }
   },
 
@@ -97,15 +130,28 @@ const CONFIG = {
       const año = fecha.getFullYear();
       const fechaStr = `${dia}/${mes}/${año}`;
       console.log(`   📡 Buscando fecha: ${fechaStr}`);
-      const response = await fetch(CONFIG.granjazo.apiUrl, {
-        headers: { 'User-Agent': 'DrAnimalitosBot/1.0', 'Accept': 'application/json' }
-      });
-      if (!response.ok) return null;
-      const data = await response.json();
-      const diaData = data.find(d => d.fecha === fechaStr);
-      if (!diaData || !diaData.rsj) return null;
-      const numeros = diaData.rsj.filter(item => item.nu).map(item => parseInt(item.nu)).slice(0, 10);
-      return numeros.length === 10 ? numeros : null;
+      try {
+        const response = await fetch(CONFIG.granjazo.apiUrl, {
+          headers: { 'User-Agent': 'DrAnimalitosBot/1.0', 'Accept': 'application/json' }
+        });
+        if (!response.ok) {
+          console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
+          return null;
+        }
+        const data = await response.json();
+        const diaData = data.find(d => d.fecha === fechaStr);
+        if (!diaData || !diaData.rsj) return null;
+        const numeros = diaData.rsj.filter(item => item.nu).map(item => parseInt(item.nu)).slice(0, 10);
+        if (numeros.length === 10) {
+          console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
+          return numeros;
+        }
+        console.log(`   ⚠️ Se obtuvieron ${numeros.length} números de 10 requeridos`);
+        return null;
+      } catch (error) {
+        console.log(`   ❌ Error: ${error.message}`);
+        return null;
+      }
     }
   },
 
@@ -119,7 +165,7 @@ const CONFIG = {
       const fechaStr = formatearFechaAPI(fecha);
       const url = `${CONFIG.guacharito.apiUrl}?exact_date=${fechaStr}&extended=true&_t=${Date.now()}`;
       console.log(`   📡 URL: ${url}`);
-      
+
       try {
         const response = await fetch(url, {
           headers: {
@@ -129,27 +175,27 @@ const CONFIG = {
             'Referer': 'https://elguacharitomillonario.com/'
           }
         });
-        
+
         if (!response.ok) {
           console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
           return null;
         }
-        
+
         const data = await response.json();
-        
+
         if (Array.isArray(data) && data.length === 12) {
           const numeros = data.map(sorteo => {
             const resultado = sorteo.results?.[0]?.result;
             return resultado === "00" ? "00" : parseInt(resultado);
           });
-          
+
           console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
           return numeros;
         } else {
           console.log(`   ⚠️ Se obtuvieron ${data?.length || 0} sorteos de 12 requeridos`);
           return null;
         }
-        
+
       } catch (error) {
         console.log(`   ❌ Error: ${error.message}`);
         return null;
@@ -167,10 +213,10 @@ const CONFIG = {
       // Determinar si es hoy o una fecha pasada
       const hoy = new Date();
       const fechaLocal = new Date(hoy.getTime() - (4 * 60 * 60 * 1000));
-      const esHoy = fecha.getDate() === fechaLocal.getDate() && 
-                    fecha.getMonth() === fechaLocal.getMonth() && 
+      const esHoy = fecha.getDate() === fechaLocal.getDate() &&
+                    fecha.getMonth() === fechaLocal.getMonth() &&
                     fecha.getFullYear() === fechaLocal.getFullYear();
-      
+
       let url;
       if (esHoy) {
         // Si es hoy, usar la URL principal
@@ -182,7 +228,7 @@ const CONFIG = {
         url = `https://lotoven.com/animalito/lagranjita/resultados/${fechaStr}/`;
         console.log(`   📡 Scrapeando (fecha pasada): ${url}`);
       }
-      
+
       try {
         const response = await fetch(url, {
           headers: {
@@ -192,19 +238,19 @@ const CONFIG = {
             'Cache-Control': 'no-cache'
           }
         });
-        
+
         if (!response.ok) {
           console.log(`   ⚠️ HTTP ${response.status}: No se pudo acceder a la página`);
           return null;
         }
-        
+
         const html = await response.text();
-        
+
         // Extraer números del HTML
         const numeros = [];
         const regexInfo = /<span[^>]*class="[^"]*info[^"]*"[^>]*>(\d{1,2})\s+([A-Za-záéíóúñÑ]+)<\/span>/g;
         let match;
-        
+
         while ((match = regexInfo.exec(html)) !== null) {
           const num = match[1];
           const animal = match[2];
@@ -213,16 +259,16 @@ const CONFIG = {
           }
           if (numeros.length === 12) break;
         }
-        
+
         // 🔥 CRÍTICO: Si no hay 12 números, devolver null para que busque el día anterior
         if (numeros.length !== 12) {
           console.log(`   ⚠️ Se obtuvieron ${numeros.length} números de 12 requeridos - Buscando día anterior...`);
           return null;
         }
-        
+
         console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
         return numeros;
-        
+
       } catch (error) {
         console.log(`   ❌ Error al scrapear: ${error.message}`);
         return null;
@@ -240,7 +286,7 @@ const CONFIG = {
       const fechaStr = formatearFechaAPI(fecha);
       const url = `${CONFIG.selva.apiUrl}?exact_date=${fechaStr}&extended=true&_t=${Date.now()}`;
       console.log(`   📡 URL: ${url}`);
-      
+
       try {
         const response = await fetch(url, {
           headers: {
@@ -250,27 +296,27 @@ const CONFIG = {
             'Referer': 'https://www.selvaplus.com/'
           }
         });
-        
+
         if (!response.ok) {
           console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
           return null;
         }
-        
+
         const data = await response.json();
-        
+
         if (Array.isArray(data) && data.length >= 13) {
           const numeros = data.slice(0, 13).map(sorteo => {
             const resultado = sorteo.results?.[0]?.result;
             return resultado === "00" ? "00" : parseInt(resultado);
           });
-          
+
           console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
           return numeros;
         } else {
           console.log(`   ⚠️ Se obtuvieron ${data?.length || 0} sorteos, se esperaban 13`);
           return null;
         }
-        
+
       } catch (error) {
         console.log(`   ❌ Error: ${error.message}`);
         return null;
@@ -284,40 +330,70 @@ const CONFIG = {
     nombre: 'Lotto Activo',
     archivo: 'lotto.json',
     procesar: async (fecha) => {
-      const fechaStr = fecha.toISOString().split('T')[0];
+      // Formatear fecha local (ya viene en UTC-4) sin pasar por toISOString()
+      const fechaStr = formatearFechaLocal(fecha);
       const formData = new URLSearchParams();
       formData.append('option', 'WDNxcnFwcnNPb1lrd3VTSXEyYll0USRMNFJSNm50dzBHbTZxd1d3VjI4b0ZvVEY4djEyNElpNWpIenpsTWlqY1pKdENLT2E4dlZpaWV1SXk3WThTMkZmMVl6WUZudXNFMTcrUzJYMmhiL0xOQT09');
       formData.append('loteria', 'lotto_activo');
       formData.append('fecha', fechaStr);
       console.log(`   📡 Enviando petición a process.php para ${fechaStr}`);
-      const response = await fetch('https://lottoactivo.com/core/process.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'User-Agent': 'DrAnimalitosBot/1.0'
-        },
-        body: formData
-      });
-      if (!response.ok) return null;
-      const data = await response.json();
-      if (!data.datos || !Array.isArray(data.datos)) return null;
-      console.log(`   ✅ Recibidos ${data.datos.length} sorteos`);
-      const ordenHoras = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
-      const normalizarHora = (horaStr) => horaStr.replace('am', '').replace('pm', '').trim();
-      const ordenados = data.datos.sort((a, b) => {
-        const horaA = normalizarHora(a.time_s);
-        const horaB = normalizarHora(b.time_s);
-        return ordenHoras.indexOf(horaA) - ordenHoras.indexOf(horaB);
-      });
-      const numeros = ordenados.map(item => {
-        const num = item.number_animal;
-        return num === "00" ? "00" : parseInt(num);
-      });
-      if (numeros.length === 12) {
-        console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
-        return numeros;
+
+      try {
+        const response = await fetch('https://lottoactivo.com/core/process.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': 'DrAnimalitosBot/1.0'
+          },
+          body: formData
+        });
+
+        if (!response.ok) {
+          console.log(`   ⚠️ HTTP ${response.status}: ${response.statusText}`);
+          return null;
+        }
+
+        const data = await response.json();
+        if (!data.datos || !Array.isArray(data.datos)) return null;
+        console.log(`   ✅ Recibidos ${data.datos.length} sorteos`);
+
+        // Normalizar "01:00 pm" → "13:00" para ordenar bien
+        const normalizarHora = (horaStr) => {
+          const s = String(horaStr).toLowerCase().trim();
+          const esPM = s.includes('pm');
+          const soloHora = s.replace('am', '').replace('pm', '').trim();
+          let [hh, mm] = soloHora.split(':').map(Number);
+          if (isNaN(hh) || isNaN(mm)) return '99:99'; // al final si no se puede parsear
+          if (esPM && hh < 12) hh += 12;
+          if (!esPM && hh === 12) hh = 0;
+          return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+        };
+
+        const ordenHoras = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+        const ordenados = data.datos.sort((a, b) => {
+          const horaA = normalizarHora(a.time_s);
+          const horaB = normalizarHora(b.time_s);
+          const idxA = ordenHoras.indexOf(horaA);
+          const idxB = ordenHoras.indexOf(horaB);
+          return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+        });
+
+        const numeros = ordenados.map(item => {
+          const num = item.number_animal;
+          return num === "00" ? "00" : parseInt(num);
+        });
+
+        if (numeros.length === 12) {
+          console.log(`   ✅ Números obtenidos: ${numeros.join(', ')}`);
+          return numeros;
+        }
+        console.log(`   ⚠️ Se obtuvieron ${numeros.length} números de 12 requeridos`);
+        return null;
+
+      } catch (error) {
+        console.log(`   ❌ Error: ${error.message}`);
+        return null;
       }
-      return null;
     }
   }
 };
@@ -388,14 +464,14 @@ async function main() {
 
   const resultados = {};
   const loterias = ['guacharo', 'granja', 'granjazo', 'guacharito', 'granjita', 'selva', 'lotto'];
-  const numerosEsperados = { 
-    guacharo: 12, 
-    granja: 10, 
-    granjazo: 10, 
-    guacharito: 12, 
+  const numerosEsperados = {
+    guacharo: 12,
+    granja: 10,
+    granjazo: 10,
+    guacharito: 12,
     granjita: 12,
-    selva: 13, 
-    lotto: 12 
+    selva: 13,
+    lotto: 12
   };
 
   for (const loteria of loterias) {
@@ -438,7 +514,7 @@ async function main() {
     console.log(`   ${estado} ${CONFIG[loteria].nombre}`);
   }
   console.log('');
-  console.log('⏰ Próxima ejecución: Esta noche a las 11:00 PM');
+  console.log('⏰ Próxima ejecución: Esta noche a las 10:00 PM (hora Venezuela)');
   console.log('==========================================');
 }
 
