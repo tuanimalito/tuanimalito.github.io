@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "ultima_actualizacion": "2026-12-07T21:41:49.021933",
+    "ultima_actualizacion": "2026-12-08T07:31:35.940508",
     "total_loterias": 11,
     "fuente": "https://loteria.guru/resultados-loteria-florida"
   },
@@ -32,20 +32,20 @@
       "nombre": "Powerball",
       "logo": "https://lotteryguru.com/pict/97460/us-powerball-2x-png",
       "ultimo_sorteo": {
-        "dia": "Sábado",
-        "fecha": "05 dic 2026",
+        "dia": "Lunes",
+        "fecha": "07 dic 2026",
         "numeros": [
           3,
-          8,
-          36,
-          38,
-          44
+          6,
+          19,
+          60,
+          69
         ],
-        "numero_extra": 7
+        "numero_extra": 19
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Miércoles",
+        "fecha": "09 dic 2026"
       },
       "bote": "110.000.000$"
     },
@@ -103,17 +103,17 @@
         "dia": "Lunes",
         "fecha": "07 dic 2026",
         "numeros": [
-          1,
-          5,
-          18,
-          24,
-          36
+          4,
+          8,
+          22,
+          29,
+          32
         ],
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "100.000$"
     },
@@ -125,17 +125,17 @@
         "dia": "Lunes",
         "fecha": "07 dic 2026",
         "numeros": [
-          2,
           8,
           5,
+          5,
           9,
-          7
+          0
         ],
-        "numero_extra": 1
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "50.000$"
     },
@@ -147,16 +147,16 @@
         "dia": "Lunes",
         "fecha": "07 dic 2026",
         "numeros": [
+          7,
           6,
-          3,
-          9,
-          7
+          7,
+          6
         ],
-        "numero_extra": 1
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "5.000$"
     },
@@ -168,15 +168,15 @@
         "dia": "Lunes",
         "fecha": "07 dic 2026",
         "numeros": [
-          6,
-          8,
-          4
+          7,
+          4,
+          1
         ],
-        "numero_extra": 1
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "500$"
     },
@@ -193,8 +193,8 @@
         "numero_extra": null
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "250$"
     },
@@ -206,14 +206,14 @@
         "dia": "Lunes",
         "fecha": "07 dic 2026",
         "numeros": [
-          1,
+          0,
           8
         ],
-        "numero_extra": 1
+        "numero_extra": 8
       },
       "proximo_sorteo": {
-        "dia": "Lunes",
-        "fecha": "07 dic 2026"
+        "dia": "Martes",
+        "fecha": "08 dic 2026"
       },
       "bote": "50$"
     },
