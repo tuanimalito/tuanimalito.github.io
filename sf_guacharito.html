@@ -35,17 +35,6 @@
         });
     </script>
 
-    <!-- SDK DE FIREBASE FIRESTORE -->
-    <script type="importmap">
-        {
-            "imports": {
-                "firebase-app": "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
-                "firebase-firestore": "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js",
-                "firebase-storage": "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js"
-            }
-        }
-    </script>
-
     <style>
         * {
             margin: 0;
@@ -252,7 +241,7 @@
             filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.8));
         }
 
-        /* --- CORTESÍA (Verde) - 5 números (SIEMPRE VISIBLE) --- */
+        /* --- CORTESÍA (Verde) - 8 números --- */
         .tarjeta-cortesia {
             background: linear-gradient(145deg, #0d1a2a 0%, #1a2a3a 100%);
             border: 1px solid rgba(46, 204, 113, 0.25);
@@ -284,7 +273,7 @@
             color: #6fcf97;
         }
 
-        /* --- SUPER FIJOS (Rojo) - BLOQUEADO - 4 números --- */
+        /* --- SUPER FIJOS (Rojo) - 4 números --- */
         .tarjeta-superfijos {
             background: linear-gradient(145deg, #1a0d0d 0%, #2a1a1a 100%);
             border: 1px solid rgba(255, 107, 107, 0.25);
@@ -317,7 +306,7 @@
             color: #ff9999;
         }
 
-        /* --- GSM (Verde) - DESBLOQUEADO --- */
+        /* --- GSM (Verde) --- */
         .tarjeta-gsm {
             background: linear-gradient(145deg, #1a1a0d 0%, #2a2a1a 100%);
             border: 2px solid rgba(46, 204, 113, 0.25);
@@ -335,7 +324,7 @@
             color: #27ae60;
         }
 
-        /* --- ANÁLISIS FORENSE PREMIUM (Verde) - DESBLOQUEADO --- */
+        /* --- ANÁLISIS FORENSE (Verde) --- */
         .tarjeta-forense {
             background: linear-gradient(145deg, #1a1a0d 0%, #2a2a1a 100%);
             border: 2px solid rgba(46, 204, 113, 0.3);
@@ -470,306 +459,6 @@
             margin-top: 4px;
         }
 
-        /* ================================================ */
-        /* OVERLAY MEJORADO - SOLO PARA SUPER FIJOS         */
-        /* ================================================ */
-        .premium-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 18px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            padding: 15px;
-            text-align: center;
-            gap: 12px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(46, 204, 113, 0.15);
-            transition: all 0.3s ease;
-        }
-
-        .premium-overlay.hidden {
-            display: none;
-        }
-
-        .premium-overlay::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: -1px;
-            right: -1px;
-            bottom: -1px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), transparent, rgba(46, 204, 113, 0.1));
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .premium-overlay:hover {
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .premium-badge {
-            font-size: 2rem;
-            font-weight: 900;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            background: linear-gradient(45deg, #27ae60, #1e8449, #27ae60, #1e8449);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shimmerGreen 1.8s ease-in-out infinite;
-            text-shadow: 0 0 40px rgba(46, 204, 113, 0.4);
-            line-height: 1.2;
-            filter: drop-shadow(0 0 30px rgba(46, 204, 113, 0.3));
-        }
-
-        .premium-badge i {
-            -webkit-text-fill-color: #27ae60;
-            color: #27ae60;
-            font-size: 1.6rem;
-            margin-right: 8px;
-        }
-
-        @keyframes shimmerGreen {
-            0% { background-position: 0% 50%; text-shadow: 0 0 20px rgba(46, 204, 113, 0.2); }
-            50% { background-position: 100% 50%; text-shadow: 0 0 40px rgba(46, 204, 113, 0.6), 0 0 80px rgba(46, 204, 113, 0.3); }
-            100% { background-position: 0% 50%; text-shadow: 0 0 20px rgba(46, 204, 113, 0.2); }
-        }
-
-        .premium-message {
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 1rem;
-            max-width: 320px;
-            margin: 2px 0;
-            line-height: 1.5;
-            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
-            font-weight: 500;
-        }
-
-        .premium-message strong {
-            color: #27ae60;
-            font-size: 1.1rem;
-        }
-
-        .action-buttons-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            margin-top: 5px;
-        }
-
-        .action-buttons-group .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .action-buttons-group .contact-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .action-buttons-group .contact-btn:active {
-            transform: scale(0.95);
-        }
-
-        .btn-whatsapp-overlay {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #25D366;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 25px rgba(37, 211, 102, 0.3);
-        }
-
-        .btn-whatsapp-overlay:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 35px rgba(37, 211, 102, 0.5);
-        }
-
-        .btn-whatsapp-overlay:active {
-            transform: scale(0.95);
-        }
-
-        .btn-whatsapp-overlay i {
-            font-size: 1.1rem;
-        }
-
-        /* ================================================ */
-        /* BLOQUEO DE CONTENIDO PREMIUM                      */
-        /* ================================================ */
-        .locked-grid {
-            filter: blur(10px) brightness(0.7);
-            opacity: 0.4;
-            pointer-events: none;
-            transition: all 0.5s ease;
-            transform: scale(0.98);
-        }
-
-        .premium-container.locked-grid::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                repeating-linear-gradient(0deg,
-                    transparent,
-                    transparent 2px,
-                    rgba(0, 0, 0, 0.05) 2px,
-                    rgba(0, 0, 0, 0.05) 4px);
-            pointer-events: none;
-            z-index: 5;
-            border-radius: 18px;
-        }
-
-        .locked-grid-desbloqueado {
-            filter: blur(0px) brightness(1);
-            opacity: 1;
-            pointer-events: auto;
-            transform: scale(1);
-            transition: all 0.8s ease;
-        }
-
-        .locked-grid-desbloqueado::after {
-            display: none;
-        }
-
-        .unlock-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
-            color: #09130e;
-            padding: 12px 28px;
-            border-radius: 50px;
-            border: none;
-            font-weight: 800;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 25px rgba(46, 204, 113, 0.4), 0 0 60px rgba(46, 204, 113, 0.1);
-            animation: pulseBtn 2s ease-in-out infinite;
-        }
-
-        .unlock-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 35px rgba(46, 204, 113, 0.6), 0 0 80px rgba(46, 204, 113, 0.2);
-        }
-
-        .unlock-btn:active {
-            transform: scale(0.95);
-            box-shadow: 0 2px 10px rgba(46, 204, 113, 0.3);
-        }
-
-        @keyframes pulseBtn {
-            0%,
-            100% { box-shadow: 0 4px 25px rgba(46, 204, 113, 0.4); }
-            50% { box-shadow: 0 4px 40px rgba(46, 204, 113, 0.7), 0 0 60px rgba(46, 204, 113, 0.2); }
-        }
-
-        .modal-login {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-        }
-
-        .modal-login.show {
-            display: flex;
-        }
-
-        .modal-content {
-            background: #1a1a2e;
-            border: 1px solid rgba(46, 204, 113, 0.3);
-            border-radius: 24px;
-            padding: 25px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-            position: relative;
-            text-align: center;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: transparent;
-            border: none;
-            color: #a3b8cc;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .modal-content h4 {
-            color: #27ae60;
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-        }
-
-        .modal-content input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(46, 204, 113, 0.2);
-            background: #0d0d18;
-            color: #fff;
-            font-size: 1rem;
-            text-align: center;
-            outline: none;
-        }
-
-        .modal-content button.btn-ingresar {
-            width: 100%;
-            padding: 12px;
-            border-radius: 50px;
-            border: none;
-            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
-            color: #09130e;
-            font-weight: 800;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
         .numeros-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -777,16 +466,9 @@
             transition: all 0.3s;
         }
 
-        .numeros-grid-3 {
+        .numeros-grid-8 {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            transition: all 0.3s;
-        }
-
-        .numeros-grid-5 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
             transition: all 0.3s;
         }
@@ -1161,20 +843,11 @@
             .numeros-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
-            .numeros-grid-5 {
-                grid-template-columns: repeat(5, 1fr);
-            }
-            .numeros-grid-3 {
-                grid-template-columns: repeat(3, 1fr);
+            .numeros-grid-8 {
+                grid-template-columns: repeat(4, 1fr);
             }
             .cabecera h1 {
                 font-size: 3rem;
-            }
-            .premium-badge {
-                font-size: 2.2rem;
-            }
-            .premium-message {
-                font-size: 1.1rem;
             }
             .prediccion-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1185,11 +858,8 @@
         }
 
         @media (max-width: 600px) {
-            .numeros-grid-5 {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .numeros-grid-3 {
-                grid-template-columns: repeat(3, 1fr);
+            .numeros-grid-8 {
+                grid-template-columns: repeat(2, 1fr);
             }
             .prediccion-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1223,10 +893,6 @@
             .gsm-grid-tarjetas {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .action-buttons-group .contact-btn {
-                font-size: 0.75rem;
-                padding: 8px 14px;
-            }
             .whatsapp-float {
                 bottom: 20px;
                 right: 20px;
@@ -1249,10 +915,6 @@
             .gsm-tarjeta-secuencia img {
                 width: 50px;
                 height: 50px;
-            }
-            .action-buttons-group .contact-btn {
-                font-size: 0.7rem;
-                padding: 6px 10px;
             }
             .whatsapp-float {
                 padding: 12px 14px;
@@ -1331,7 +993,7 @@
         </div>
 
         <div class="seccion-datos">
-            <!-- 1. CORTESÍA (GRATIS) -->
+            <!-- 1. CORTESÍA (GRATIS) - 8 números -->
             <div class="tarjeta-cortesia tarjeta-dato">
                 <h3><i class="bi bi-info-circle-fill"></i> Los más Calientes para Hoy</h3>
                 <div style="text-align: center; color: #6fcf97; font-size: 0.8rem; margin-bottom: 10px;">
@@ -1342,32 +1004,13 @@
                 </div>
             </div>
 
-            <!-- 2. SUPER FIJOS (PREMIUM) -->
+            <!-- 2. SUPER FIJOS (GRATIS) - 4 números -->
             <div class="tarjeta-superfijos tarjeta-dato">
-                <h3><i class="bi bi-star-fill"></i> 4 Super Fijos Premium</h3>
-
-                <div class="premium-overlay" id="overlaySuperFijos">
-                    <div class="premium-badge">
-                        <i class="bi bi-crown-fill"></i> 4 SUPER FIJOS
-                    </div>
-                    <p class="premium-message">
-                        <strong>🔒 Contenido Exclusivo</strong><br>
-                        Accede a los 4 Super Fijos ingresando tu clave:
-                    </p>
-                    <div class="action-buttons-group">
-                        <button class="unlock-btn" onclick="abrirModalLogin()">
-                            <i class="bi bi-unlock-fill"></i> Desbloquear
-                        </button>
-                        <a href="https://wa.me/584248671967?text=Hola%20Dr.Animalitos%2C%20quiero%20solicitar%20mi%20clave%20para%20los%20Super%20Fijos%20Premium%20de%20Guacharito" 
-                           class="btn-whatsapp-overlay" 
-                           target="_blank" 
-                           rel="noopener noreferrer">
-                            <i class="bi bi-whatsapp"></i> WhatsApp
-                        </a>
-                    </div>
+                <h3><i class="bi bi-star-fill"></i> 4 Super Fijos</h3>
+                <div style="text-align: center; color: #ff9999; font-size: 0.8rem; margin-bottom: 12px;">
+                    <i class="bi bi-unlock-fill"></i> Contenido Desbloqueado - Gratis para todos
                 </div>
-
-                <div id="resultado-contenido" class="premium-container" style="min-height: 150px;">
+                <div id="resultado-contenido" style="min-height: 150px;">
                     <div class="no-data">Cargando...</div>
                 </div>
             </div>
@@ -1450,7 +1093,7 @@
         </div>
     </div>
 
-    <a href="https://wa.me/584248671967?text=Hola%20Dr.Animalitos%2C%20quiero%20obtener%20informaci%C3%B3n%20sobre%20los%20pron%C3%B3sticos%20Premium%20de%20Guacharito" 
+    <a href="https://wa.me/584248671967?text=Hola%20Dr.Animalitos%2C%20quiero%20obtener%20informaci%C3%B3n%20sobre%20los%20pron%C3%B3sticos%20de%20Guacharito" 
        class="whatsapp-float" 
        target="_blank" 
        rel="noopener noreferrer"
@@ -1459,19 +1102,9 @@
         <span>WhatsApp</span>
     </a>
 
-    <div class="modal-login" id="modalLogin">
-        <div class="modal-content">
-            <button class="close-modal" onclick="cerrarModalLogin()">&times;</button>
-            <h4><i class="bi bi-shield-lock-fill"></i> Acceso Premium</h4>
-            <p style="color: #a3b8cc; font-size: 0.9rem; margin-bottom: 15px;">Ingresa tu código de suscripción para desbloquear los 4 Super Fijos:</p>
-            <input type="password" id="claveAcceso" placeholder="Ingresa tu clave aquí" autocomplete="off">
-            <button class="btn-ingresar" id="btnIngresar" onclick="autenticarUsuario()">Validar Clave</button>
-        </div>
-    </div>
-
     <div style="padding: 15px; font-size: 0.8rem; color: #8fa095; text-align: center;">
         <p>Nuestros <strong>Super Fijos</strong> se generan mediante un algoritmo de análisis avanzado.</p>
-        <p style="margin-top: 5px; color: #4caf50;"><i class="bi bi-unlock-fill"></i> <strong>GSM y Análisis Forense</strong> disponibles gratis para todos.</p>
+        <p style="margin-top: 5px; color: #4caf50;"><i class="bi bi-unlock-fill"></i> <strong>Todos los contenidos</strong> disponibles gratis para todos.</p>
     </div>
 
     <footer class="footer">
@@ -1486,31 +1119,10 @@
         </div>
     </footer>
 
-    <script type="module">
+    <script type="text/javascript">
         // =====================================================
-        // CONFIGURACIÓN DE FIREBASE FIRESTORE
+        // DICCIONARIO (0-99 + 00)
         // =====================================================
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getStorage } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyBVx1XqO0HOOrgT6CIV5JJ4NujwGx2iZS4",
-            authDomain: "dato-animalitos.firebaseapp.com",
-            projectId: "dato-animalitos",
-            storageBucket: "dato-animalitos.firebasestorage.app",
-            messagingSenderId: "759403364736",
-            appId: "1:759403364736:web:c686aea85758245a7f4165"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const storage = getStorage(app);
-
-        let usuarioAutenticado = false;
-        const STORAGE_KEY = 'guacharito_premium_unlocked';
-
-        // ===== DICCIONARIO ACTUALIZADO (0-99) =====
         const animales = {
             '00': 'ballena',
             0: 'delfín', 1: 'carnero', 2: 'toro', 3: 'ciempiés', 4: 'alacrán',
@@ -1550,118 +1162,6 @@
             return shuffled;
         }
 
-        // =====================================================
-        // FUNCIONES DEL MODAL
-        // =====================================================
-        window.abrirModalLogin = function() {
-            document.getElementById('modalLogin').classList.add('show');
-            document.getElementById('claveAcceso').value = '';
-            document.getElementById('claveAcceso').focus();
-        };
-
-        window.cerrarModalLogin = function() {
-            document.getElementById('modalLogin').classList.remove('show');
-        };
-
-        // =====================================================
-        // AUTENTICACIÓN CON FIRESTORE
-        // =====================================================
-        async function validarCodigo(codigo) {
-            if (!codigo) return false;
-            const hoyStr = new Date().toISOString().split('T')[0];
-            try {
-                const q = query(
-                    collection(db, "clientes"),
-                    where("codigo", "==", codigo),
-                    where("activo", "==", true)
-                );
-                const querySnapshot = await getDocs(q);
-                let esValido = false;
-                querySnapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    if (data.fecha_egreso && data.fecha_egreso >= hoyStr) {
-                        esValido = true;
-                    }
-                });
-                return esValido;
-            } catch (e) {
-                console.error("Error al consultar Firebase:", e);
-                return false;
-            }
-        }
-
-        window.autenticarUsuario = async function() {
-            const claveInput = document.getElementById('claveAcceso');
-            const btnIngresar = document.getElementById('btnIngresar');
-            const clave = claveInput.value.trim();
-
-            if (clave === '') {
-                alert('Por favor, ingresa una clave válida.');
-                return;
-            }
-
-            btnIngresar.innerText = 'Verificando...';
-            btnIngresar.disabled = true;
-
-            try {
-                const esValido = await validarCodigo(clave);
-
-                if (esValido) {
-                    usuarioAutenticado = true;
-                    desbloquearPremium();
-                    cerrarModalLogin();
-                    localStorage.setItem(STORAGE_KEY, 'true');
-                    localStorage.setItem('guacharito_premium_token', clave);
-                    alert('✅ Acceso Premium concedido');
-                } else {
-                    alert('❌ Código inválido o expirado. Comunícate por WhatsApp para renovar tu suscripción.');
-                }
-            } catch (error) {
-                console.error('Error al verificar:', error);
-                alert('⚠️ Error de conexión. Inténtalo de nuevo.');
-            } finally {
-                btnIngresar.innerText = 'Validar Clave';
-                btnIngresar.disabled = false;
-            }
-        };
-
-        async function verificarSesionPrevia() {
-            const tokenGuardado = localStorage.getItem('guacharito_premium_token');
-            if (tokenGuardado) {
-                const esValido = await validarCodigo(tokenGuardado);
-                if (esValido) {
-                    usuarioAutenticado = true;
-                    desbloquearPremium();
-                } else {
-                    localStorage.removeItem('guacharito_premium_token');
-                    localStorage.removeItem(STORAGE_KEY);
-                    usuarioAutenticado = false;
-                }
-            }
-        }
-
-        // =====================================================
-        // 🔓 DESBLOQUEAR PREMIUM (SOLO SUPER FIJOS)
-        // =====================================================
-        function desbloquearPremium() {
-            usuarioAutenticado = true;
-
-            const overlaySuperFijos = document.getElementById('overlaySuperFijos');
-            if (overlaySuperFijos) overlaySuperFijos.classList.add('hidden');
-            const resultadoContenedor = document.getElementById('resultado-contenido');
-            if (resultadoContenedor) {
-                const grid = resultadoContenedor.querySelector('.numeros-grid');
-                if (grid) {
-                    grid.classList.remove('locked-grid');
-                    grid.classList.add('locked-grid-desbloqueado');
-                }
-                resultadoContenedor.classList.remove('locked-grid');
-            }
-        }
-
-        // =====================================================
-        // FUNCIONES DE UTILIDAD
-        // =====================================================
         function obtenerRutaImagen(numero, esDobleCero = false) {
             if (esDobleCero) return 'animalitos/animalitos_guacharito/00.png';
             if (numero === 0) return 'animalitos/animalitos_guacharito/0.png';
@@ -1681,87 +1181,40 @@
             document.getElementById('statusBar').innerHTML = mensaje;
         }
 
-        function obtener4Aleatorios(todos) {
-            const copia = [...todos];
-            const seleccionados = [];
-            while (seleccionados.length < 4 && copia.length > 0) {
-                const indexRandom = Math.floor(Math.random() * copia.length);
-                seleccionados.push(copia.splice(indexRandom, 1)[0]);
-            }
-            return seleccionados;
+        // =====================================================
+        // UTILIDADES NUMÉRICAS (mod 100, 0 se muestra como 00)
+        // =====================================================
+        function crearItem(valor, casilla = 0, esPremium = true) {
+            const esCero = valor === 0;
+            return {
+                numero: esCero ? 0 : valor,
+                esDobleCero: esCero,
+                esPremium: esPremium,
+                esGratis: !esPremium,
+                casilla: casilla
+            };
         }
 
-        // =====================================================
-        // 📊 SUPER FIJOS - NUEVA LÓGICA (Pos 7 reciente + Pos 1 intermedio)
-        // ------------------------------------------------------------
-        // Guacharito trabaja con rango 0-99 + 00 (maxNum = 99)
-        // =====================================================
-        function calcularSuperFijos(todos, maxNum = 99) {
-            const diaMasReciente = todos.slice(24, 36);
-            const diaIntermedio  = todos.slice(12, 24);
-
-            const semilla1 = diaMasReciente[6]; // posición 7 del día más reciente
-            const semilla2 = diaIntermedio[0];  // posición 1 del día intermedio
-
-            let resultado = [];
-
-            if (semilla1) resultado.push(...generarSuperFijosDesdeSemilla(semilla1, maxNum));
-            if (semilla2) resultado.push(...generarSuperFijosDesdeSemilla(semilla2, maxNum));
-
-            return garantizarSuperFijosUnicos(resultado, maxNum);
+        function claveNumero(item) {
+            return item.esDobleCero ? '00' : String(item.numero);
         }
 
-        function generarSuperFijosDesdeSemilla(semilla, maxNum) {
-            let decena, unidad;
+        function valorBaseDe(item) {
+            return item.esDobleCero ? 0 : item.numero;
+        }
 
-            if (semilla.esDobleCero) {
-                decena = 0;
-                unidad = 0;
-            } else {
-                decena = Math.floor(semilla.numero / 10);
-                unidad = semilla.numero % 10;
-            }
-
-            // --- 1. NUEVA DECENA ---
-            let nuevaDecena;
-            if (decena === 0) {
-                nuevaDecena = decena + 1;  // Función especial: 0 → 1
-            } else {
-                nuevaDecena = decena - 1;  // 1→0, 2→1, ..., 9→8
-            }
-
-            // --- 2. NUEVAS UNIDADES (ciclo circular 0–9) ---
-            const unidadMas   = (unidad + 1) % 10;
-            const unidadMenos = (unidad - 1 + 10) % 10;
-
-            // --- 3. FORMAR CANDIDATOS ---
-            const candidatos = [
-                nuevaDecena * 10 + unidadMas,
-                nuevaDecena * 10 + unidadMenos
+        // Genera [valor-1, valor+1] con wrap mod 100
+        function generarPar(valor) {
+            return [
+                (valor - 1 + 100) % 100,
+                (valor + 1) % 100
             ];
-
-            // --- 4. VALIDAR RANGO ---
-            return candidatos
-                .filter(n => n >= 0 && n <= maxNum)
-                .map(n => ({
-                    numero: n,
-                    esDobleCero: false,
-                    esPremium: true,
-                    esGratis: false,
-                    casilla: semilla.casilla || 31
-                }));
         }
 
-        function garantizarSuperFijosUnicos(lista, maxNum) {
+        // Respaldo de unicidad: si hay duplicados, +1 wrap hasta resolver
+        function garantizarUnicos(lista, maxNum = 99) {
             const claveDe = (item) => item.esDobleCero ? '00' : item.numero;
-
-            let resultado = lista.map(item => ({
-                numero: item.numero ?? 0,
-                esDobleCero: item.esDobleCero || false,
-                esPremium: item.esPremium || false,
-                esGratis: item.esGratis || false,
-                casilla: item.casilla || 0
-            }));
+            let resultado = lista.map(item => ({ ...item }));
 
             function incrementar(item) {
                 if (item.esDobleCero) {
@@ -1769,139 +1222,95 @@
                 }
                 let nuevo = item.numero + 1;
                 if (nuevo > maxNum) nuevo = 0;
-                return { ...item, numero: nuevo, esDobleCero: false };
+                return { ...item, numero: nuevo, esDobleCero: nuevo === 0 };
             }
 
             let intentos = 0;
-            const maxIntentos = 200;
-
-            while (intentos < maxIntentos) {
+            while (intentos < 200) {
                 const claves = resultado.map(claveDe);
-                const hayDuplicados = new Set(claves).size !== claves.length;
-                if (!hayDuplicados) break;
+                if (new Set(claves).size === claves.length) break;
 
                 const vistas = new Set();
                 for (let i = 0; i < resultado.length; i++) {
-                    const clave = claveDe(resultado[i]);
-                    if (vistas.has(clave)) {
+                    const k = claveDe(resultado[i]);
+                    if (vistas.has(k)) {
                         resultado[i] = incrementar(resultado[i]);
                         break;
                     }
-                    vistas.add(clave);
+                    vistas.add(k);
                 }
                 intentos++;
             }
-
             return resultado;
         }
 
         // =====================================================
-        // CORTESÍA: 4 Super Fijos + 1 extra = 5 números
+        // 📊 SUPER FIJOS
+        // 2 primeros números del día más reciente → ±1 cada uno
+        // Aritmética circular mod 100 (99+1=00, 0-1=99)
         // =====================================================
-        function garantizar5Unicos(superFijos, extras) {
-            const claveDe = (item) => item.esDobleCero ? '00' : item.numero;
-
-            let lista = [...superFijos, ...extras];
-
-            if (lista.length > 5) lista = lista.slice(0, 5);
-
-            lista = lista.map(item => ({
-                numero: item.numero ?? 0,
-                esDobleCero: item.esDobleCero || false,
-                esPremium: item.esPremium || false,
-                esGratis: item.esGratis || false
-            }));
-
-            while (lista.length < 5) {
-                lista.push({
-                    numero: Math.floor(Math.random() * 100),
-                    esDobleCero: false,
-                    esPremium: false,
-                    esGratis: true
-                });
-            }
-
-            function incrementar(item) {
-                if (item.esDobleCero) {
-                    return { ...item, numero: 1, esDobleCero: false };
-                }
-                let nuevo = item.numero + 1;
-                if (nuevo > 99) nuevo = 0;
-                return { ...item, numero: nuevo, esDobleCero: false };
-            }
-
-            let intentos = 0;
-            const maxIntentos = 200;
-
-            while (intentos < maxIntentos) {
-                const claves = lista.map(claveDe);
-                const hayDuplicados = new Set(claves).size !== claves.length;
-                if (!hayDuplicados) break;
-
-                const vistas = new Set();
-                for (let i = 0; i < lista.length; i++) {
-                    const clave = claveDe(lista[i]);
-                    if (vistas.has(clave)) {
-                        lista[i] = incrementar(lista[i]);
-                        break;
-                    }
-                    vistas.add(clave);
-                }
-                intentos++;
-            }
-
-            return lista;
-        }
-
-        let cortesiaEstatica = null;
-
-        function informacionDeCortecia(todos, superFijos) {
-            if (cortesiaEstatica) {
-                return mezclarArray([...cortesiaEstatica]);
-            }
-
+        function calcularSuperFijos(todos, maxNum = 99) {
             const diaMasReciente = todos.slice(24, 36);
-            const primerNumero = diaMasReciente[0];
 
-            let incremento1;
-            if (primerNumero.esDobleCero) {
-                incremento1 = { numero: 1, esDobleCero: false, esGratis: true };
-            } else {
-                let numBase = primerNumero.numero;
-                let val1 = numBase + 1;
-                if (val1 > 99) val1 = val1 - 100;
-                incremento1 = { numero: val1, esDobleCero: false, esGratis: true };
+            if (diaMasReciente.length < 2) return [];
+
+            const semilla1 = diaMasReciente[0];
+            let semilla2 = diaMasReciente[1];
+            let idxSemilla2 = 1;
+
+            while (
+                idxSemilla2 < diaMasReciente.length &&
+                claveNumero(semilla2) === claveNumero(semilla1)
+            ) {
+                idxSemilla2++;
+                semilla2 = diaMasReciente[idxSemilla2];
             }
+            if (!semilla2) semilla2 = diaMasReciente[diaMasReciente.length - 1];
 
-            let superFijosParaCortesia = [];
-            if (superFijos && superFijos.length > 0) {
-                superFijosParaCortesia = superFijos.map(item => ({
-                    ...item,
-                    esPremium: true
-                }));
-            } else {
-                const aleatorios = obtener4Aleatorios(todos);
-                superFijosParaCortesia = aleatorios.map(item => ({
-                    ...item,
-                    esPremium: true
-                }));
-            }
+            const v1 = valorBaseDe(semilla1);
+            const v2 = valorBaseDe(semilla2);
 
-            const todosLosNumeros = garantizar5Unicos(
-                superFijosParaCortesia,
-                [incremento1]
-            );
+            const valores = [
+                ...generarPar(v1),
+                ...generarPar(v2)
+            ];
 
-            cortesiaEstatica = todosLosNumeros;
-            return mezclarArray([...todosLosNumeros]);
-        }
-
-        function reiniciarCortesia() {
-            cortesiaEstatica = null;
+            let resultado = valores.map(v => crearItem(v, semilla1.casilla || 0, true));
+            resultado = garantizarUnicos(resultado, maxNum);
+            return mezclarArray(resultado);
         }
 
         // =====================================================
-        // ANÁLISIS FORENSE PREMIUM - DESBLOQUEADO (GRATIS)
+        // 🎁 CORTESÍA: 8 más calientes para hoy
+        // 2 primeros del día intermedio + 2 primeros del reciente → ±1 cada uno
+        // =====================================================
+        function informacionDeCortecia(todos) {
+            const diaMasReciente = todos.slice(24, 36);
+            const diaIntermedio  = todos.slice(12, 24);
+
+            if (diaMasReciente.length < 2 || diaIntermedio.length < 2) {
+                return [];
+            }
+
+            const inter1 = diaIntermedio[0];
+            const inter2 = diaIntermedio[1];
+            const rec1   = diaMasReciente[0];
+            const rec2   = diaMasReciente[1];
+
+            const valores = [
+                ...generarPar(valorBaseDe(inter1)),
+                ...generarPar(valorBaseDe(inter2)),
+                ...generarPar(valorBaseDe(rec1)),
+                ...generarPar(valorBaseDe(rec2))
+            ];
+
+            let resultado = valores.map(v => crearItem(v, 0, false));
+            resultado = garantizarUnicos(resultado, 99);
+            return mezclarArray(resultado);
+        }
+
+        // =====================================================
+        // ANÁLISIS FORENSE (GRATIS)
         // =====================================================
         let historialFiltrado = [];
         let config = { min: 0, max: 99, especiales: ['00'] };
@@ -2183,7 +1592,7 @@
         window.seleccionarNumeroForense = seleccionarNumeroForense;
 
         // =====================================================
-        // GSM - GENERADOR DE SECUENCIAS (DESBLOQUEADO)
+        // GSM - GENERADOR DE SECUENCIAS (GRATIS)
         // =====================================================
         const gsmAnimales = animales;
 
@@ -2328,7 +1737,7 @@
         }
 
         // =====================================================
-        // VISUALIZACIÓN DE SUPER FIJOS
+        // VISUALIZACIÓN DE SUPER FIJOS (4 tarjetas)
         // =====================================================
         function mostrarSuperFijos(items) {
             const contenedor = document.getElementById('resultado-contenido');
@@ -2340,15 +1749,7 @@
 
             const itemsMezclados = mezclarArray([...items]);
 
-            let claseGrid = 'numeros-grid';
-            let claseContainer = 'premium-container';
-
-            if (!usuarioAutenticado) {
-                claseGrid += ' locked-grid';
-                claseContainer += ' locked-grid';
-            }
-
-            let html = `<div class="${claseGrid}">`;
+            let html = `<div class="numeros-grid">`;
             itemsMezclados.forEach(r => {
                 let numDisplay, nombreAnimal, rutaImagen;
 
@@ -2372,12 +1773,11 @@
                 `;
             });
             html += '</div>';
-            contenedor.className = claseContainer;
             contenedor.innerHTML = html;
         }
 
         // =====================================================
-        // VISUALIZACIÓN DE CORTESÍA
+        // VISUALIZACIÓN DE CORTESÍA (8 tarjetas)
         // =====================================================
         function mostrarCortesia(items) {
             const contenedor = document.getElementById('cortesia-contenido');
@@ -2389,7 +1789,7 @@
 
             const shuffled = mezclarArray([...items]);
 
-            let html = '<div class="numeros-grid-5">';
+            let html = '<div class="numeros-grid-8">';
             shuffled.forEach(r => {
                 let numDisplay, nombreAnimal, rutaImagen;
 
@@ -2474,19 +1874,17 @@
                 });
                 historialFiltrado.sort((a, b) => b.fecha - a.fecha);
 
-                // NUEVA LÓGICA DE SUPER FIJOS (maxNum = 99)
+                // SUPER FIJOS
                 const superFijos = calcularSuperFijos(todos, 99);
-
                 mostrarSuperFijos(superFijos);
                 actualizarStatus('✅ Datos actualizados desde el servidor');
 
-                reiniciarCortesia();
-                const cortesiaResultados = informacionDeCortecia(todos, superFijos);
+                // CORTESÍA (8 más calientes)
+                const cortesiaResultados = informacionDeCortecia(todos);
                 mostrarCortesia(cortesiaResultados);
 
+                // FORENSE
                 cargarDatosForense();
-
-                await verificarSesionPrevia();
 
             } catch (error) {
                 console.error('Error al cargar JSON del servidor:', error);
