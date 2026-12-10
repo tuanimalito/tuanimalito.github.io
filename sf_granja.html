@@ -835,6 +835,167 @@
             font-size: 1.8rem;
         }
 
+        /* ================================================ */
+        /* 🆕 OVERLAY BLOQUEO PREMIUM                       */
+        /* ================================================ */
+        .premium-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 15px;
+            text-align: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            transition: all 0.3s ease;
+        }
+        .premium-overlay.hidden { display: none; }
+
+        .premium-badge {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff6b6b, #ff9999, #ff6b6b, #ff9999);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGold 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.4));
+            line-height: 1.2;
+        }
+        .premium-badge i {
+            -webkit-text-fill-color: #ff6b6b;
+            color: #ff6b6b;
+            font-size: 1.6rem;
+            margin-right: 8px;
+        }
+        @keyframes shimmerGold {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .premium-message {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1rem;
+            max-width: 320px;
+            line-height: 1.5;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+            font-weight: 500;
+        }
+        .premium-message strong { color: #ff6b6b; font-size: 1.1rem; }
+
+        .unlock-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #d43a3a 100%);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(255, 107, 107, 0.4);
+            animation: pulseBtn 2s ease-in-out infinite;
+        }
+        .unlock-btn:hover { transform: scale(1.05); }
+        .unlock-btn:active { transform: scale(0.95); }
+        @keyframes pulseBtn {
+            0%, 100% { box-shadow: 0 4px 25px rgba(255,107,107,0.4); }
+            50%      { box-shadow: 0 4px 40px rgba(255,107,107,0.7); }
+        }
+
+        .locked-grid {
+            filter: blur(10px) brightness(0.7);
+            opacity: 0.4;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            transform: scale(0.98);
+        }
+        .locked-grid-desbloqueado {
+            filter: blur(0px) brightness(1);
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+            transition: all 0.8s ease;
+        }
+
+        .modal-login {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-login.show { display: flex; }
+
+        .modal-content {
+            background: #1f1a3a;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 24px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            position: relative;
+            text-align: center;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: transparent;
+            border: none;
+            color: #a3b8cc;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal-content h4 {
+            color: #ff6b6b;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            background: #0d0a18;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+        }
+        .modal-content button.btn-ingresar {
+            width: 100%;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #ff6b6b 0%, #d43a3a 100%);
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
         @media (min-width: 700px) {
             .numeros-grid-5 { grid-template-columns: repeat(5, 1fr); }
             .numeros-grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -859,6 +1020,7 @@
             .gsm-grid-tarjetas { grid-template-columns: repeat(2, 1fr); }
             .whatsapp-float { bottom: 20px; right: 20px; padding: 14px 18px; font-size: 0.9rem; }
             .whatsapp-float i { font-size: 1.5rem; }
+            .premium-badge { font-size: 1.5rem; letter-spacing: 2px; }
         }
 
         @media (max-width: 400px) {
@@ -872,7 +1034,7 @@
 </head>
 
 <body>
-        <div class="tarjeta">
+    <div class="tarjeta">
         <div class="cabecera">
             <div class="menu-container">
                 <button class="menu-button" id="menuButton">
@@ -948,11 +1110,25 @@
                 </div>
             </div>
 
-            <!-- 2. SUPER FIJOS (DESBLOQUEADO) -->
+            <!-- 2. SUPER FIJOS - BLOQUEADO PREMIUM -->
             <div class="tarjeta-superfijos tarjeta-dato">
                 <h3><i class="bi bi-star-fill"></i> Super Fijos</h3>
                 <div style="text-align: center; color: #ff9999; font-size: 0.8rem; margin-bottom: 12px;">
-                    <i class="bi bi-unlock-fill"></i> Contenido Desbloqueado - Gratis para todos
+                    <i class="bi bi-crown-fill"></i> Contenido Exclusivo VIP
+                </div>
+
+                <!-- 🆕 OVERLAY DE BLOQUEO SUPER FIJOS -->
+                <div class="premium-overlay" id="overlaySuperFijos">
+                    <div class="premium-badge">
+                        <i class="bi bi-crown-fill"></i> SUPER FIJOS
+                    </div>
+                    <p class="premium-message">
+                        <strong>🔒 Contenido Exclusivo</strong><br>
+                        Accede a los 4 Super Fijos ingresando tu clave:
+                    </p>
+                    <button class="unlock-btn" onclick="abrirModalLogin()">
+                        <i class="bi bi-unlock-fill"></i> Desbloquear
+                    </button>
                 </div>
 
                 <div id="resultado-contenido" style="min-height: 150px;">
@@ -960,7 +1136,7 @@
                 </div>
             </div>
 
-            <!-- 3. GSM -->
+            <!-- 3. GSM - GRATIS -->
             <div class="tarjeta-gsm tarjeta-dato" id="gsmCard">
                 <h3><i class="bi bi-robot"></i> Generador de Secuencias Premium</h3>
                 <div style="text-align: center; color: #ffd700; font-size: 0.8rem; margin-bottom: 12px;">
@@ -1008,9 +1184,10 @@
             <div class="tarjeta-forense tarjeta-dato" id="forenseCard">
                 <h3><i class="bi bi-graph-up-arrow"></i> Análisis Forense Premium</h3>
                 <div style="text-align: center; color: #ffd700; font-size: 0.8rem; margin-bottom: 12px;">
-                    <i class="bi bi-unlock-fill"></i> Contenido Desbloqueado - Gratis para todos
+                    <i class="bi bi-unlock-fill"></i> TOP 10 Gratis · Predicción VIP
                 </div>
 
+                <!-- TOP 10 - GRATIS -->
                 <div class="forense-sub" style="position: relative;">
                     <h4><i class="bi bi-trophy-fill"></i> TOP 10 + REY <span style="font-size:0.6rem; background:#4caf50; color:#fff; padding:2px 8px; border-radius:10px; margin-left:5px;">GRATIS</span></h4>
                     <div id="forense-top10" style="overflow-x: auto; min-height: 150px;">
@@ -1018,8 +1195,24 @@
                     </div>
                 </div>
 
-                <div class="forense-sub" style="position: relative;">
-                    <h4><i class="bi bi-bullseye"></i> Predicción Forense <span style="font-size:0.6rem; background:#4caf50; color:#fff; padding:2px 8px; border-radius:10px; margin-left:5px;">GRATIS</span></h4>
+                <!-- 🆕 PREDICCIÓN FORENSE - BLOQUEADO PREMIUM -->
+                <div class="forense-sub" style="position: relative;" id="forensePrediccionWrapper">
+                    <h4><i class="bi bi-bullseye"></i> Predicción Forense <span style="font-size:0.6rem; background:#ff6b6b; color:#fff; padding:2px 8px; border-radius:10px; margin-left:5px;">VIP</span></h4>
+
+                    <!-- 🆕 OVERLAY DE BLOQUEO PREDICCIÓN FORENSE -->
+                    <div class="premium-overlay" id="overlayPrediccionForense">
+                        <div class="premium-badge" style="font-size: 1.5rem;">
+                            <i class="bi bi-bullseye"></i> PREDICCIÓN
+                        </div>
+                        <p class="premium-message">
+                            <strong>🔒 Contenido Exclusivo</strong><br>
+                            Accede a la Predicción Forense ingresando tu clave:
+                        </p>
+                        <button class="unlock-btn" onclick="abrirModalLogin()">
+                            <i class="bi bi-unlock-fill"></i> Desbloquear
+                        </button>
+                    </div>
+
                     <div id="forense-prediccion">
                         <div class="no-data" style="padding: 20px;">Cargando predicción...</div>
                     </div>
@@ -1049,7 +1242,7 @@
 
     <div style="padding: 15px; font-size: 0.8rem; color: #a0aec0; text-align: center;">
         <p>Nuestros <strong>Super Fijos</strong> y <strong>Generador GSM</strong> se generan mediante un algoritmo avanzado que evalúa secuencias y tendencias en Granja Millonaria.</p>
-        <p style="margin-top: 5px; color: #4caf50;"><i class="bi bi-unlock-fill"></i> <strong>Cortesía, Super Fijos, GSM y Análisis Forense</strong> disponibles gratis para todos.</p>
+        <p style="margin-top: 5px; color: #4caf50;"><i class="bi bi-unlock-fill"></i> <strong>Cortesía, GSM y TOP 10 Forense</strong> disponibles gratis para todos.</p>
     </div>
 
     <footer class="footer">
@@ -1063,11 +1256,41 @@
             <a href="https://www.google.com/intl/es-419/gmail/about/" target="_blank" rel="noopener noreferrer">alexandermata834@gmail.com</a>
         </div>
     </footer>
-            <script type="module">
-        // ============================================================
-        // SIN FIREBASE - SIN BLOQUEO PREMIUM
-        // ============================================================
 
+    <!-- 🆕 MODAL LOGIN PREMIUM -->
+    <div class="modal-login" id="modalLogin">
+        <div class="modal-content">
+            <button class="close-modal" onclick="cerrarModalLogin()">&times;</button>
+            <h4><i class="bi bi-shield-lock-fill"></i> Acceso Premium</h4>
+            <p style="color: #a3b8cc; font-size: 0.9rem; margin-bottom: 15px;">
+                Ingresa tu código de suscripción para desbloquear Super Fijos y Predicción Forense:
+            </p>
+            <input type="password" id="claveAcceso" placeholder="Ingresa tu clave aquí" autocomplete="off">
+            <button class="btn-ingresar" id="btnIngresar" onclick="autenticarUsuario()">Validar Clave</button>
+        </div>
+    </div>
+
+    <script type="module">
+        // 🆕 FIREBASE IMPORTS
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBVx1XqO0HOOrgT6CIV5JJ4NujwGx2iZS4",
+            authDomain: "dato-animalitos.firebaseapp.com",
+            projectId: "dato-animalitos",
+            storageBucket: "dato-animalitos.firebasestorage.app",
+            messagingSenderId: "759403364736",
+            appId: "1:759403364736:web:c686aea85758245a7f4165"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // 🆕 ESTADO GLOBAL DE AUTENTICACIÓN
+        let usuarioAutenticado = false;
+        let ultimoSuperFijos = null;
+        let ultimaPrediccionHTML = null;
         const JSON_URL = 'data/granja.json';
 
         // ============================================================
@@ -1089,6 +1312,133 @@
         }
 
         // ============================================================
+        // 🆕 AUTENTICACIÓN PREMIUM
+        // ============================================================
+        window.abrirModalLogin = function() {
+            document.getElementById('modalLogin').classList.add('show');
+            document.getElementById('claveAcceso').value = '';
+            document.getElementById('claveAcceso').focus();
+        };
+
+        window.cerrarModalLogin = function() {
+            document.getElementById('modalLogin').classList.remove('show');
+        };
+
+        async function validarCodigo(codigo) {
+            if (!codigo) return false;
+            const hoyStr = new Date().toISOString().split('T')[0];
+            try {
+                const q = query(
+                    collection(db, "clientes"),
+                    where("codigo", "==", codigo),
+                    where("activo", "==", true)
+                );
+                const querySnapshot = await getDocs(q);
+                let esValido = false;
+                querySnapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (data.fecha_egreso && data.fecha_egreso >= hoyStr) {
+                        esValido = true;
+                    }
+                });
+                return esValido;
+            } catch (e) {
+                console.error("Error al consultar Firebase:", e);
+                return false;
+            }
+        }
+
+        window.autenticarUsuario = async function() {
+            const claveInput = document.getElementById('claveAcceso');
+            const btnIngresar = document.getElementById('btnIngresar');
+            const clave = claveInput.value.trim();
+
+            if (clave === '') {
+                alert('Por favor, ingresa una clave válida.');
+                return;
+            }
+
+            btnIngresar.innerText = 'Verificando...';
+            btnIngresar.disabled = true;
+
+            try {
+                const esValido = await validarCodigo(clave);
+                if (esValido) {
+                    usuarioAutenticado = true;
+                    desbloquearPremium();
+                    cerrarModalLogin();
+                    localStorage.setItem('user_premium_token', clave);
+                    alert('✅ Acceso Premium concedido');
+                    // Re-renderizar si ya había datos cacheados
+                    if (ultimoSuperFijos) {
+                        mostrarSuperFijosConLog(ultimoSuperFijos.items, ultimoSuperFijos.info);
+                    }
+                    if (ultimaPrediccionHTML) {
+                        renderizarPrediccionConEstado(ultimaPrediccionHTML);
+                    }
+                } else {
+                    alert('❌ Código inválido o expirado. Comunícate por WhatsApp para renovar tu suscripción.');
+                }
+            } catch (error) {
+                console.error('Error al verificar:', error);
+                alert('⚠️ Error de conexión. Inténtalo de nuevo.');
+            } finally {
+                btnIngresar.innerText = 'Validar Clave';
+                btnIngresar.disabled = false;
+            }
+        };
+
+        async function verificarSesionPrevia() {
+            const tokenGuardado = localStorage.getItem('user_premium_token');
+            if (tokenGuardado) {
+                const esValido = await validarCodigo(tokenGuardado);
+                if (esValido) {
+                    usuarioAutenticado = true;
+                    desbloquearPremium();
+                    if (ultimoSuperFijos) {
+                        mostrarSuperFijosConLog(ultimoSuperFijos.items, ultimoSuperFijos.info);
+                    }
+                    if (ultimaPrediccionHTML) {
+                        renderizarPrediccionConEstado(ultimaPrediccionHTML);
+                    }
+                } else {
+                    localStorage.removeItem('user_premium_token');
+                    usuarioAutenticado = false;
+                }
+            }
+        }
+
+        function desbloquearPremium() {
+            usuarioAutenticado = true;
+
+            // Super Fijos
+            const overlaySF = document.getElementById('overlaySuperFijos');
+            if (overlaySF) overlaySF.classList.add('hidden');
+
+            const contenedorSF = document.getElementById('resultado-contenido');
+            if (contenedorSF) {
+                const grid = contenedorSF.querySelector('.numeros-grid-4, .numeros-grid-3, .numeros-grid-5');
+                if (grid) {
+                    grid.classList.remove('locked-grid');
+                    grid.classList.add('locked-grid-desbloqueado');
+                }
+            }
+
+            // Predicción Forense
+            const overlayPF = document.getElementById('overlayPrediccionForense');
+            if (overlayPF) overlayPF.classList.add('hidden');
+
+            const contenedorPF = document.getElementById('forense-prediccion');
+            if (contenedorPF) {
+                const grid = contenedorPF.querySelector('.prediccion-grid');
+                if (grid) {
+                    grid.classList.remove('locked-grid');
+                    grid.classList.add('locked-grid-desbloqueado');
+                }
+            }
+        }
+
+        // ============================================================
         // 🚀 FUNCIONES AUXILIARES
         // ============================================================
         function mezclarArray(array) {
@@ -1100,7 +1450,6 @@
             return shuffled;
         }
 
-        // ✅ Ajuste dinámico de grid (igual que sf_loto)
         function ajustarGridDinamico(contenedor, totalItems, tipo = 'default') {
             if (!contenedor || totalItems === 0) return;
 
@@ -1355,6 +1704,7 @@
             if (contenedor) contenedor.innerHTML = html;
         }
 
+        // 🆕: Genera el HTML, lo cachea y delega el render con estado de auth
         function actualizarForensePrediccion() {
             const semillas = calcularSemillasForense();
             const arrastre = calcularArrastreForense();
@@ -1423,7 +1773,36 @@
                 </div>
             `;
 
-            document.getElementById('forense-prediccion').innerHTML = html;
+            // 🆕 Cachear y renderizar con estado de auth
+            ultimaPrediccionHTML = html;
+            renderizarPrediccionConEstado(html);
+        }
+
+        // 🆕 Aplica el HTML y ajusta bloqueo según auth
+        function renderizarPrediccionConEstado(html) {
+            const contenedor = document.getElementById('forense-prediccion');
+            if (!contenedor) return;
+
+            contenedor.innerHTML = html;
+
+            const grid = contenedor.querySelector('.prediccion-grid');
+            if (grid) {
+                if (usuarioAutenticado) {
+                    grid.classList.remove('locked-grid');
+                    grid.classList.add('locked-grid-desbloqueado');
+                } else {
+                    grid.classList.add('locked-grid');
+                }
+            }
+
+            const overlay = document.getElementById('overlayPrediccionForense');
+            if (overlay) {
+                if (usuarioAutenticado) {
+                    overlay.classList.add('hidden');
+                } else {
+                    overlay.classList.remove('hidden');
+                }
+            }
         }
 
         function cargarDatosForense() {
@@ -1438,13 +1817,8 @@
         };
 
         // ============================================================
-        // 🎁 CORTESÍA - LOS MÁS CALIENTES (lógica portada de sf_loto, rango 1-38)
+        // 🎁 CORTESÍA
         // ============================================================
-
-        /**
-         * Busca repeticiones entre diaA y diaB (devuelve items de diaA).
-         * Normaliza por String(numero). Sin caso '00' porque rango es 1-38.
-         */
         function buscarRepeticiones(diaA, diaB) {
             const repeticiones = [];
             const clavesVistas = new Set();
@@ -1467,32 +1841,16 @@
             return repeticiones;
         }
 
-        /**
-         * Tabla de espejos explícita (38/19, 37/1, 36/2, ..., 20/18).
-         * Reflexión respecto a 19 con el par especial 38↔19.
-         * Pares completos: {1,37}, {2,36}, ..., {18,20}, {19,38}.
-         *
-         *   - 38 → 19  (caso especial de la tabla)
-         *   - 19 → 38  (inverso coherente del par 38↔19)
-         *   - n  → 38 - n  para n ∈ [1, 37]  (1↔37, 2↔36, ..., 18↔20)
-         *   - fuera de rango → null
-         */
         function espejoDe(n) {
-            if (n === 38) return 19;               // caso especial de la tabla
-            if (n === 19) return 38;               // inverso coherente del par 38↔19
-            if (n >= 1 && n <= 37) return 38 - n;  // reflexión normal
-            return null;                           // fuera de rango
+            if (n === 38) return 19;
+            if (n === 19) return 38;
+            if (n >= 1 && n <= 37) return 38 - n;
+            return null;
         }
 
-        /**
-         * Calcula los "más calientes":
-         *   1. Repeticiones entre N2 y N3.
-         *   2. Para cada repetición, agrega el número y su espejo según tabla.
-         *   3. Blindado contra duplicados.
-         */
         function calcularCortesia(todos) {
-            const diaMasAntiguo = todos.slice(0, 10);   // N3 (pos 0-9)
-            const diaIntermedio = todos.slice(10, 20);  // N2 (pos 10-19)
+            const diaMasAntiguo = todos.slice(0, 10);   // N3
+            const diaIntermedio = todos.slice(10, 20);  // N2
 
             const repeticiones = buscarRepeticiones(diaIntermedio, diaMasAntiguo);
 
@@ -1513,10 +1871,7 @@
             };
 
             repeticiones.forEach(rep => {
-                // Agregamos el número original que se repite
                 agregarNumero(rep.numero, rep.casilla);
-
-                // Calculamos y agregamos su espejo según la tabla 38/19, 37/1, ...
                 const espejo = espejoDe(rep.numero);
                 if (espejo !== null) {
                     agregarNumero(espejo, rep.casilla);
@@ -1539,7 +1894,6 @@
                 return;
             }
 
-            // 🔒 Deduplicar por clave normalizada
             const vistos = new Set();
             const itemsUnicos = items.filter(item => {
                 const clave = String(item.numero);
@@ -1572,14 +1926,8 @@
         }
 
         // ============================================================
-        // 📊 SUPER FIJOS (lógica portada de sf_loto, adaptada a rango 1-38)
+        // 📊 SUPER FIJOS
         // ============================================================
-        /**
-         * Busca el primer número que se repite entre N2 y N3.
-         * N3 = posiciones 0-9   (día más antiguo)
-         * N2 = posiciones 10-19 (día intermedio)
-         * Devuelve la posición del repetido en el array concatenado `todos`.
-         */
         function buscarRepeticion(resultados) {
             const N2 = { indices: [10,11,12,13,14,15,16,17,18,19], nombre: 'N2' };
             const N3 = { indices: [0,1,2,3,4,5,6,7,8,9], nombre: 'N3' };
@@ -1610,15 +1958,6 @@
             return { encontrado: false, siguientes: [], posicionOrigen: -1 };
         }
 
-        /**
-         * Construye los 4 Super Fijos con la lógica de "ventana de 5":
-         *   - La ventana empieza en `max(0, posAncla - 2)`.
-         *   - Se toman hasta 5 posiciones consecutivas.
-         *   - Se elimina el ancla.
-         *   - Se eliminan duplicados.
-         *   - Si quedan menos de 4 (por duplicados), se extiende hacia abajo
-         *     (después del ancla) hasta completar 4.
-         */
         function construirSuperFijosVentana(todos, posOrigen, maximo = 4) {
             const resultado = [];
             const vistos = new Set();
@@ -1630,21 +1969,18 @@
             const ancla = todos[posOrigen];
             const claveAncla = claveDe(ancla);
 
-            // 1) Ventana inicial de 5 posiciones empezando en max(0, posOrigen - 2)
             const inicio = Math.max(0, posOrigen - 2);
-            const fin = Math.min(todos.length - 1, inicio + 4); // 5 posiciones
+            const fin = Math.min(todos.length - 1, inicio + 4);
 
-            // 2) Recorremos la ventana, saltando el ancla y duplicados
             for (let idx = inicio; idx <= fin && resultado.length < maximo; idx++) {
                 const item = todos[idx];
                 const clave = claveDe(item);
-                if (clave === claveAncla) continue;   // saltar ancla
-                if (vistos.has(clave)) continue;      // saltar duplicado
+                if (clave === claveAncla) continue;
+                if (vistos.has(clave)) continue;
                 vistos.add(clave);
                 resultado.push(item);
             }
 
-            // 3) Si faltan (por duplicados en la ventana), extender hacia abajo
             let idxExtra = fin + 1;
             while (resultado.length < maximo && idxExtra < todos.length) {
                 const item = todos[idxExtra];
@@ -1667,6 +2003,9 @@
                 return;
             }
 
+            // 🆕 Cachear para re-render tras autenticación
+            ultimoSuperFijos = { items, info: infoAdicional };
+
             let infoHTML = '';
             if (infoAdicional && infoAdicional.encontrado) {
                 const posicionMostrar = infoAdicional.posicionOrigen + 1;
@@ -1679,8 +2018,11 @@
             }
 
             let html = infoHTML;
-            // 🔥 Grid de 4 columnas para los 4 Super Fijos
-            html += `<div class="numeros-grid-4">`;
+            // 🆕 Aplicar clase de bloqueo según estado
+            const claseGrid = usuarioAutenticado
+                ? 'numeros-grid-4 locked-grid-desbloqueado'
+                : 'numeros-grid-4 locked-grid';
+            html += `<div class="${claseGrid}">`;
 
             items.forEach((r, index) => {
                 const numDisplay = String(r.numero).padStart(2, '0');
@@ -1703,6 +2045,16 @@
 
             html += '</div>';
             contenedor.innerHTML = html;
+
+            // 🆕 Sincronizar overlay según estado
+            const overlay = document.getElementById('overlaySuperFijos');
+            if (overlay) {
+                if (usuarioAutenticado) {
+                    overlay.classList.add('hidden');
+                } else {
+                    overlay.classList.remove('hidden');
+                }
+            }
 
             ajustarGridDinamico(contenedor, items.length, 'superfijos');
         }
@@ -1817,7 +2169,6 @@
             });
             grid.innerHTML = html;
 
-            // ✅ Ajuste dinámico
             const tarjetas = grid.querySelectorAll('.gsm-tarjeta-secuencia');
             if (tarjetas.length > 0) ajustarGridDinamico(grid.closest('.gsm-secuencias') || grid, tarjetas.length);
         }
@@ -1902,7 +2253,6 @@
 
                 const data = await response.json();
 
-                // VALIDACIÓN ESTRICTA DEL JSON
                 if (!data || !data.resultados || !Array.isArray(data.resultados) || data.resultados.length < 3) {
                     throw new Error("El archivo JSON no tiene el formato correcto (faltan los 3 días de resultados)");
                 }
@@ -1951,7 +2301,6 @@
                 });
                 historialFiltrado.sort((a, b) => b.fecha - a.fecha);
 
-                // 🔥 NUEVA LÓGICA: buscar repetición N2 vs N3 y construir ventana de 5
                 const resultado = buscarRepeticion(todos);
 
                 const superFijos = resultado.encontrado
@@ -1978,6 +2327,9 @@
                 mostrarCortesia(cortesiaResultados);
 
                 cargarDatosForense();
+
+                // 🆕 Verificar sesión premium al final
+                await verificarSesionPrevia();
 
             } catch (error) {
                 console.error('🔴 ERROR CRÍTICO AL LEER EL JSON:', error);
