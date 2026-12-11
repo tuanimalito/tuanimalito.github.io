@@ -2,8 +2,9 @@ name: 🤖 Generador Nocturno de Pronósticos
 
 on:
   schedule:
-    # 02:00 UTC equivale a las 10:00 PM Hora Venezuela (UTC-4)
-    - cron: '0 2 * * *'
+    # 02:17 UTC = 10:17 PM Hora Venezuela (UTC-4)
+    # Minuto 17 (no 0) para evitar la congestión de GitHub en punto de hora
+    - cron: '17 2 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente desde GitHub si hace falta
 
 permissions:
@@ -36,5 +37,9 @@ jobs:
           git config --global user.name "Dr. Animalitos Bot"
           git config --global user.email "bot@tuanimalito.github.io"
           git add data/*.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "🤖 Pronósticos actualizados para mañana $(date +'%d/%m/%Y')"
-          git push
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "Sin cambios en los datos. No se requiere commit."
+            exit 0
+          fi
+          git commit -m "🤖 Pronósticos actualizados para mañana $(date +'%d/%m/%Y')"
+          git push https://${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:${{ github.ref_name }}
