@@ -1,11 +1,9 @@
 name: 🤖 Generador Nocturno de Pronósticos
 
 on:
-  schedule:
-    # 02:17 UTC = 10:17 PM Hora Venezuela (UTC-4)
-    # Minuto 17 (no 0) para evitar la congestión de GitHub en punto de hora
-    - cron: '17 2 * * *'
-  workflow_dispatch: # Permite ejecutarlo manualmente desde GitHub si hace falta
+  # schedule:
+  #   - cron: '17 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
