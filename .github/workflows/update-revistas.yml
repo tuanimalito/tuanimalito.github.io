@@ -1,9 +1,7 @@
 name: Actualizar Revistas Oasis
 
 on:
-  schedule:
-    # 15:00, 16:00 y 17:00 UTC equivalen a 11:00 AM, 12:00 PM y 1:00 PM (GMT-4)
-    - cron: '0 15,16,17 * * *'
+  # Solo se activará manualmente o mediante cron-job.org
   workflow_dispatch:
 
 permissions:
