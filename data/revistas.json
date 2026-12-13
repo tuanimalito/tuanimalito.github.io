@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "lastUpdate": "2026-12-13T01:53:11.075239-04:00",
+    "lastUpdate": "2026-12-13T12:26:47.327619-04:00",
     "fechaCartelera": "2026-12-13",
     "totalHipodromos": 27
   },
@@ -100,9 +100,9 @@
       "nombre": "Belmont Park",
       "logo": "img/winner/hip10.webp",
       "revistas": {
-        "espanol": "#"
+        "espanol": "pdfs/bel.pdf"
       },
-      "activo": false,
+      "activo": true,
       "ultimaActualizacion": "2026-12-13"
     },
     {
@@ -110,9 +110,9 @@
       "nombre": "Gulfstream Park",
       "logo": "img/winner/hip11.webp",
       "revistas": {
-        "espanol": "#"
+        "espanol": "pdfs/gp.pdf"
       },
-      "activo": false,
+      "activo": true,
       "ultimaActualizacion": "2026-12-13"
     },
     {
@@ -170,9 +170,9 @@
       "nombre": "Laurel Park",
       "logo": "img/winner/hip17.webp",
       "revistas": {
-        "espanol": "#"
+        "espanol": "pdfs/lrl.pdf"
       },
-      "activo": false,
+      "activo": true,
       "ultimaActualizacion": "2026-12-13"
     },
     {
@@ -190,9 +190,9 @@
       "nombre": "Woodbine T-bred",
       "logo": "img/winner/hip19.webp",
       "revistas": {
-        "espanol": "#"
+        "espanol": "pdfs/wo.pdf"
       },
-      "activo": false,
+      "activo": true,
       "ultimaActualizacion": "2026-12-13"
     },
     {
