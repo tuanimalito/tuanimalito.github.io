@@ -4,9 +4,9 @@ import os
 import urllib.request
 import re
 from datetime import datetime
-from zoneinfo import ZoneInfo  # Asegura el manejo correcto de la hora de Venezuela
+from zoneinfo import ZoneInfo
 
-# Definimos la zona horaria de Venezuela de forma explícita
+# Zona horaria de Venezuela
 TZ_VE = ZoneInfo("America/Caracas")
 
 def obtener_fecha_activa_oasis():
@@ -17,14 +17,12 @@ def obtener_fecha_activa_oasis():
         with urllib.request.urlopen(req, timeout=15) as response:
             html = response.read().decode('utf-8', errors='ignore')
         
-        # Busca cualquier patrón de descarga para extraer la fecha que el sitio tiene activa hoy
         patron = r'descargas/revista/download/(\d{4}-\d{2}-\d{2})/'
         coincidencia = re.search(patron, html)
         
         if coincidencia:
             return coincidencia.group(1)
         
-        # Respaldo usando la fecha actual del sistema en la zona horaria de Venezuela
         return datetime.now(TZ_VE).strftime("%Y-%m-%d")
     except Exception as e:
         print(f"⚠️ Error conectando a El Oasis: {e}")
@@ -40,7 +38,6 @@ def descargar_revista(fecha, codigo, destino):
                 f.write(response.read())
         return True
     except:
-        # Si da error 404 o similar, asumimos con seguridad que no hay jornadas para este hipódromo hoy
         return False
 
 def main():
@@ -72,6 +69,8 @@ def main():
         "hipodromos": []
     }
     
+    total_activos = 0  # Contador de seguridad
+    
     for hipo in fuente_data.get("hipodromos", []):
         id_hipo = hipo["id"]
         codigo = hipo["codigo_oasis"]
@@ -81,6 +80,9 @@ def main():
         print(f" -> Verificando: {hipo['nombre']} ({codigo}.pdf)...")
         exito = descargar_revista(fecha_oasis, codigo, destino_local)
         
+        if exito:
+            total_activos += 1
+            
         ruta_final_pdf = f"pdfs/{nombre_archivo}" if exito else "#"
         
         data_web["hipodromos"].append({
@@ -96,9 +98,14 @@ def main():
         
         print(f"    Resultado -> {'[ACTIVO]' if exito else '[NO JUEGA]'}")
         
-    os.makedirs(os.path.dirname(ruta_salida), exist_ok=True)
-    with open(ruta_salida, "w", encoding="utf-8") as f:
-        json.dump(data_web, f, indent=2, ensure_ascii=False)
+    # Lógica de seguridad: Solo guardar si hay al menos 1 activo o si el archivo no existe
+    if total_activos > 0 or not os.path.exists(ruta_salida):
+        os.makedirs(os.path.dirname(ruta_salida), exist_ok=True)
+        with open(ruta_salida, "w", encoding="utf-8") as f:
+            json.dump(data_web, f, indent=2, ensure_ascii=False)
+        print(f"✅ JSON actualizado. Hipódromos activos: {total_activos}")
+    else:
+        print("⚠️ No se encontraron revistas activas. Se conserva el JSON anterior para no perder datos.")
 
 if __name__ == "__main__":
     main()
