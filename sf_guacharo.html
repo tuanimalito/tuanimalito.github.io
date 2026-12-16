@@ -1413,17 +1413,10 @@
         window.seleccionarNumeroForense = seleccionarNumeroForense;
 
         // ============================================================
-        // 🔑 LLAVES (SUPER FIJOS) - LÓGICA COMPLETA
+        // 🔑 LLAVES (SUPER FIJOS / CORTESÍA)
         // ============================================================
-        function llaveBallena() {
-            return [
-                { numero: 0, esDobleCero: true,  esPremium: true, esGratis: false },
-                { numero: 0, esDobleCero: false, esPremium: true, esGratis: false },
-                { numero: 38, esDobleCero: false, esPremium: true, esGratis: false },
-                { numero: 39, esDobleCero: false, esPremium: true, esGratis: false }
-            ];
-        }
 
+        // Llave completa (Super Fijos y Cortesía con 1-2 repeticiones): [N, A, B, C]
         function llaveGeneral(N) {
             const TOTAL = 77;
             const MITAD = 38;
@@ -1458,6 +1451,51 @@
             });
         }
 
+        // Llave corta (Cortesía con 3+ repeticiones): [N, A, B] — se omite C
+        function llaveGeneralCorta(N) {
+            const TOTAL = 77;
+            const MITAD = 38;
+
+            const A = TOTAL - N;
+            const B = MITAD - A;
+
+            const normalizar = (n) => {
+                let v = n;
+                while (v < 0)  v += TOTAL;
+                while (v > 77) v -= TOTAL;
+                return v;
+            };
+
+            const candidatos = [N, A, B].map(normalizar);
+
+            const aItem = (v) => {
+                if (v === 77) return { numero: 0, esDobleCero: true };
+                if (v === 76) return { numero: 0, esDobleCero: false };
+                return { numero: v, esDobleCero: false };
+            };
+
+            return candidatos.map(v => {
+                const base = aItem(v);
+                return {
+                    numero: base.numero,
+                    esDobleCero: base.esDobleCero,
+                    esPremium: true,
+                    esGratis: false
+                };
+            });
+        }
+
+        // Ballena (solo para '00'): [00, 0, 38, 39]
+        function llaveBallena() {
+            return [
+                { numero: 0, esDobleCero: true,  esPremium: true, esGratis: false },
+                { numero: 0, esDobleCero: false, esPremium: true, esGratis: false },
+                { numero: 38, esDobleCero: false, esPremium: true, esGratis: false },
+                { numero: 39, esDobleCero: false, esPremium: true, esGratis: false }
+            ];
+        }
+
+        // Busca repeticiones únicas entre dos días (por clave '00' o número)
         function buscarRepeticiones(diaA, diaB) {
             const repeticiones = [];
             const clavesVistas = new Set();
@@ -1523,67 +1561,66 @@
             return resultado;
         }
 
+        // ============================================================
+        // ⭐ SUPER FIJOS — LÓGICA ACTUALIZADA CON CASCADA
+        // Prioridad: N1↔N2 → N1↔N3 → N2↔N3
+        // Se toma la PRIMERA repetición y se aplica llave completa [N, A, B, C]
+        // ============================================================
         function calcularSuperFijos(todos, maxNum = 76) {
-            const diaMasAntiguo  = todos.slice(0, 12);
-            const diaIntermedio  = todos.slice(12, 24);
-            const diaMasReciente = todos.slice(24, 36);
+            const diaMasAntiguo  = todos.slice(0, 12);   // N3
+            const diaIntermedio  = todos.slice(12, 24);  // N2
+            const diaMasReciente = todos.slice(24, 36);  // N1
 
-            const clavesRecientes = new Set(
-                diaMasReciente.map(it => it.esDobleCero ? '00' : String(it.numero))
-            );
+            // Cascada de comparaciones: [primero, segundo]
+            const pares = [
+                [diaMasReciente, diaIntermedio],  // 1) N1 ↔ N2
+                [diaMasReciente, diaMasAntiguo],  // 2) N1 ↔ N3
+                [diaIntermedio,  diaMasAntiguo]   // 3) N2 ↔ N3
+            ];
 
-            const repeticiones1 = buscarRepeticiones(diaIntermedio, diaMasAntiguo);
+            let repetido = null;
 
-            for (const repetido of repeticiones1) {
-                const llave = repetido.esDobleCero
-                    ? llaveBallena()
-                    : llaveGeneral(repetido.numero === 0 ? 76 : repetido.numero);
-
-                llave.forEach(it => it.casilla = repetido.casilla || 0);
-
-                const coincidencias = llave.filter(it => {
-                    const clave = it.esDobleCero ? '00' : String(it.numero);
-                    return clavesRecientes.has(clave);
-                });
-
-                if (coincidencias.length >= 2) continue;
-
-                if (coincidencias.length === 1) {
-                    const claveDesc = coincidencias[0].esDobleCero
-                        ? '00' : String(coincidencias[0].numero);
-                    const llaveFiltrada = llave.filter(it => {
-                        const clave = it.esDobleCero ? '00' : String(it.numero);
-                        return clave !== claveDesc;
-                    });
-                    return garantizarSuperFijosUnicos(llaveFiltrada, maxNum);
+            for (const [primero, segundo] of pares) {
+                const repeticiones = buscarRepeticiones(primero, segundo);
+                if (repeticiones.length > 0) {
+                    repetido = repeticiones[0];  // primera repetición del par
+                    break;
                 }
-
-                return garantizarSuperFijosUnicos(llave, maxNum);
             }
 
-            const repeticiones2 = buscarRepeticiones(diaIntermedio, diaMasReciente);
+            if (!repetido) return [];
 
-            for (const repetido of repeticiones2) {
-                const llave = repetido.esDobleCero
-                    ? llaveBallena()
-                    : llaveGeneral(repetido.numero === 0 ? 76 : repetido.numero);
-
-                llave.forEach(it => it.casilla = repetido.casilla || 0);
-                return garantizarSuperFijosUnicos(llave, maxNum);
+            let llave;
+            if (repetido.esDobleCero) {
+                llave = llaveBallena();
+            } else {
+                llave = llaveGeneral(repetido.numero === 0 ? 76 : repetido.numero);
             }
 
-            return [];
+            llave.forEach(it => {
+                it.casilla = repetido.casilla || 0;
+            });
+
+            return garantizarSuperFijosUnicos(llave, maxNum);
         }
 
+        // ============================================================
+        // 🎁 CORTESÍA (LOS MÁS CALIENTES DE HOY) — LÓGICA ACTUALIZADA
+        // N2↔N3: 1-2 repeticiones → [N, A, B, C]
+        //         3+ repeticiones  → [N, A, B] (se omite C)
+        // '00' siempre usa llaveBallena()
+        // ============================================================
         function calcularCortesia(todos, maxNum = 76) {
-            const diaMasAntiguo  = todos.slice(0, 12);
-            const diaIntermedio  = todos.slice(12, 24);
+            const diaMasAntiguo  = todos.slice(0, 12);   // N3 (más antiguo)
+            const diaIntermedio  = todos.slice(12, 24);  // N2 (intermedio)
 
             const repeticiones = buscarRepeticiones(diaIntermedio, diaMasAntiguo);
+            const totalRepeticiones = repeticiones.length;
 
             let todasLasLlaves = [];
 
-            if (repeticiones.length === 0) {
+            if (totalRepeticiones === 0) {
+                // Sin repeticiones → 4 números aleatorios de los 36
                 const aleatorios = [];
                 const copia = [...todos];
                 while (aleatorios.length < 4 && copia.length > 0) {
@@ -1597,10 +1634,21 @@
                     esGratis: true
                 }));
             } else {
+                // 1 o 2 repeticiones → llave completa [N, A, B, C] (o ballena si 00)
+                // 3 o más repeticiones → llave corta [N, A, B] (o ballena si 00)
+                const usarLlaveCorta = totalRepeticiones >= 3;
+
                 repeticiones.forEach(repetido => {
-                    const llave = repetido.esDobleCero
-                        ? llaveBallena()
-                        : llaveGeneral(repetido.numero === 0 ? 76 : repetido.numero);
+                    let llave;
+
+                    if (repetido.esDobleCero) {
+                        // '00' siempre usa la llave ballena (no aplica la poda A/B/C)
+                        llave = llaveBallena();
+                    } else if (usarLlaveCorta) {
+                        llave = llaveGeneralCorta(repetido.numero === 0 ? 76 : repetido.numero);
+                    } else {
+                        llave = llaveGeneral(repetido.numero === 0 ? 76 : repetido.numero);
+                    }
 
                     llave.forEach(it => {
                         it.esPremium = false;
